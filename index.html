@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The 2nd Guardian | Service Center Hum Jayenge</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Cashfree PG JS SDK v3 -->
+    <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandYellow: '#F59E0B',
+                        brandGold: '#EAB308',
+                        brandBlack: '#0F0F0F',
+                        brandCream: '#FFFDF0',
+                    },
+                    fontFamily: {
+                        hindi: ['"Tiro Devanagari Hindi"', 'serif'],
+                        sans: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .font-hindi { font-family: 'Tiro Devanagari Hindi', serif; }
+        .badge-sticker { box-shadow: 6px 6px 0px #000; }
+        .yellow-oval { border-radius: 50% 40% 50% 40% / 40% 50% 40% 50%; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #FFFDF0; }
+        ::-webkit-scrollbar-thumb { background: #0F0F0F; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-brandCream text-slate-900 font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- STICKY HEADER -->
+    <header class="sticky top-0 z-40 bg-black text-white shadow-xl border-b-4 border-brandYellow">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-24">
+
+                <!-- Logo & Brand Name -->
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 bg-[#0B0B0B] border-2 border-brandYellow rounded-2xl p-1.5 flex flex-col items-center justify-between shadow-xl overflow-hidden">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-b from-brandGold to-amber-700 flex items-center justify-center">
+                            <i class="fa-solid fa-shield-halved text-black text-xs"></i>
+                        </div>
+                        <div class="w-0 h-0 border-l-[8px] border-l-transparent border-r-[8px] border-r-transparent border-b-[8px] border-b-brandYellow -mt-1"></div>
+                        <div class="w-10 h-3 bg-gradient-to-b from-brandYellow to-amber-800 rounded-b-full"></div>
+                    </div>
+
+                    <a href="#home" onclick="resetSelection()" class="flex flex-col">
+                        <span class="text-xl sm:text-2xl font-black text-white tracking-wide block leading-tight">
+                            The 2nd <span class="text-brandYellow">Guardian</span>
+                        </span>
+                        <span class="text-[11px] sm:text-xs text-amber-300 font-bold font-hindi tracking-wider">
+                            सर्विस सेंटर हम जायेंगे
+                        </span>
+                    </a>
+                </div>
+
+                <!-- Helpline & Staff Portal -->
+                <div class="flex flex-col items-end gap-1.5">
+                    <a href="tel:9899323923" class="text-xs sm:text-sm font-black text-brandGold flex items-center gap-2 hover:underline">
+                        <i class="fa-solid fa-phone bg-brandYellow text-black p-1.5 rounded-full text-xs"></i> 9899323923
+                    </a>
+                    <div class="flex items-center gap-2 sm:gap-4">
+                        <button type="button" onclick="openAdminLogin()" class="text-xs bg-brandYellow text-black font-extrabold px-3 py-1.5 rounded-xl border-2 border-black hover:bg-brandGold transition shadow cursor-pointer">
+                            <i class="fa-solid fa-user-gear"></i> Staff Portal
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow">
+        <!-- HERO SECTION -->
+        <section id="home" class="py-10 sm:py-14 bg-gradient-to-b from-brandCream via-amber-50 to-brandCream border-b-4 border-black text-center">
+            <div class="max-w-5xl mx-auto px-4">
+
+                <!-- Hindi / English Badge Stickers -->
+                <div class="flex flex-col items-center space-y-3 mb-6">
+                    <div class="bg-black text-white px-6 sm:px-10 py-2.5 rounded-2xl text-xl sm:text-3xl font-extrabold badge-sticker border-2 border-black tracking-wide font-hindi">
+                        सर्विस सेंटर
+                    </div>
+                    <div class="bg-brandYellow text-black px-8 sm:px-12 py-3 sm:py-4 rounded-3xl text-3xl sm:text-6xl font-black badge-sticker border-4 border-black transform -rotate-1 font-hindi">
+                        हम जायेंगे
+                    </div>
+                </div>
+
+                <!-- Price Highlight Badge -->
+                <div class="inline-block yellow-oval bg-brandYellow text-black px-8 py-4 border-4 border-black shadow-xl mb-6">
+                    <span class="block text-3xl sm:text-4xl font-black">RS. 799/-</span>
+                    <span class="block text-xs font-black uppercase tracking-wider text-slate-900">1 Year Warranty Protection Plan</span>
+                </div>
+
+                <h2 class="text-lg sm:text-2xl font-black text-red-600 mb-8 max-w-3xl mx-auto leading-relaxed">
+                    India's 1st Door to Door Service Provider for Warranty Devices
+                </h2>
+
+                <!-- 2 ADVERTISEMENT POSTERS SECTION (No 3rd Poster, No Third-Party Brand Names) -->
+                <div class="max-w-6xl mx-auto mb-12 text-left">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 px-1">
+                        <span class="bg-black text-brandYellow text-xs font-black px-3.5 py-1.5 rounded-full uppercase tracking-wider border-2 border-black">
+                            <i class="fa-solid fa-bullhorn mr-1"></i> Official Advertisement Posters (2)
+                        </span>
+                        <span class="text-xs font-bold text-slate-700">Click any poster to view full size • Helpline: <a href="tel:9899323923" class="text-red-600 font-black underline">9899323923</a></span>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- POSTER 1 -->
+                        <div class="bg-[#1C1C1C] text-white rounded-3xl border-4 border-black shadow-[8px_8px_0px_0px_rgba(245,158,11,1)] overflow-hidden flex flex-col justify-between">
+                            <div>
+                                <div class="bg-brandYellow text-black px-4 py-2 border-b-4 border-black flex justify-between items-center">
+                                    <span class="text-[11px] font-black uppercase tracking-wider">Poster 01 • Brand Split</span>
+                                    <button type="button" onclick="openPosterPreview(1)" class="bg-black text-brandYellow text-[10px] font-extrabold px-2.5 py-0.5 rounded-full hover:bg-neutral-800 cursor-pointer">
+                                        <i class="fa-solid fa-expand mr-1"></i> Full View
+                                    </button>
+                                </div>
+                                <div onclick="openPosterPreview(1)" class="cursor-pointer relative aspect-[4/3] w-full overflow-hidden border-b-4 border-black">
+                                    <svg viewBox="0 0 800 500" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+                                        <rect x="0" y="0" width="400" height="500" fill="#1E1E1E"/>
+                                        <rect x="400" y="0" width="400" height="500" fill="#D4AF5A"/>
+                                        <polygon points="0,0 75,0 0,75" fill="#D4AF5A"/>
+                                        <polygon points="400,500 445,500 400,455" fill="#1E1E1E"/>
+                                        <rect x="335" y="0" width="130" height="125" fill="#111111"/>
+                                        <rect x="355" y="12" width="45" height="65" fill="#FFFFFF"/>
+                                        <rect x="400" y="12" width="45" height="65" fill="#D4AF5A"/>
+                                        <circle cx="400" cy="30" r="16" fill="#111111"/>
+                                        <path d="M375,45 Q400,72 425,45 Z" fill="#111111"/>
+                                        <path d="M362,82 Q400,66 438,82 Z" fill="#D4AF5A"/>
+                                        <g font-family="sans-serif" font-weight="bold" font-size="11" text-anchor="middle">
+                                            <rect x="18" y="135" width="82" height="72" fill="#D8DEE9" stroke="#334155" stroke-width="2"/>
+                                            <rect x="18" y="135" width="82" height="22" fill="#475569"/>
+                                            <text x="59" y="150" fill="#FFFFFF" font-size="9">SERVICE SHOP</text>
+                                            <text x="59" y="172" fill="#1E293B" font-size="9">CENTER</text>
+
+                                            <rect x="108" y="122" width="90" height="75" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
+                                            <rect x="108" y="122" width="90" height="22" fill="#334155"/>
+                                            <text x="153" y="137" fill="#FFFFFF" font-size="9">REPAIR HUB</text>
+                                            <text x="153" y="158" fill="#1E293B" font-size="9">SERVICE CENTER</text>
+
+                                            <rect x="206" y="110" width="92" height="78" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
+                                            <rect x="206" y="110" width="92" height="20" fill="#475569"/>
+                                            <text x="252" y="124" fill="#FFFFFF" font-size="9">SERVICE POINT</text>
+                                            <rect x="206" y="130" width="92" height="22" fill="#1E293B"/>
+                                            <text x="252" y="145" fill="#FFFFFF" font-size="9">CARE CENTER</text>
+                                        </g>
+
+                                        <rect x="195" y="388" width="130" height="90" rx="10" fill="#D4AF5A"/>
+                                        <circle cx="222" cy="366" r="10" fill="#D4AF5A"/>
+                                        <rect x="218" y="370" width="8" height="20" fill="#D4AF5A"/>
+                                        <rect x="246" y="356" width="28" height="14" rx="3" fill="#D4AF5A"/>
+                                        <rect x="256" y="368" width="8" height="22" fill="#D4AF5A"/>
+                                        <rect x="292" y="356" width="8" height="34" fill="#D4AF5A"/>
+
+                                        <circle cx="585" cy="255" r="24" fill="#111111"/>
+                                        <path d="M560,248 Q585,222 610,248 Z" fill="#111111"/>
+                                        <rect x="550" y="285" width="70" height="75" rx="14" fill="#111111"/>
+                                        <rect x="635" y="255" width="28" height="48" rx="5" fill="#111111"/>
+                                        <rect x="640" y="261" width="18" height="34" fill="#D4AF5A"/>
+
+                                        <circle cx="585" cy="395" r="22" fill="#111111"/>
+                                        <path d="M548,425 Q585,412 622,425 L628,485 L542,485 Z" fill="#111111"/>
+                                        <rect x="675" y="425" width="105" height="32" rx="8" fill="#111111"/>
+                                        <rect x="665" y="438" width="125" height="24" rx="6" fill="#111111"/>
+
+                                        <rect x="275" y="250" width="250" height="76" rx="12" fill="#1E1E1E" fill-opacity="0.9"/>
+                                        <text x="400" y="282" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="21" font-weight="800">The 2nd guardian -</text>
+                                        <text x="400" y="312" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="22" font-weight="900">1 Year Plan Rs. 799/-</text>
+
+                                        <rect x="280" y="355" width="240" height="82" fill="#0B0B0B" stroke="#D4AF5A" stroke-width="3"/>
+                                        <text x="400" y="410" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="44" font-weight="900">हम जायेंगे</text>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="p-4 bg-brandYellow flex gap-2">
+                                <button type="button" onclick="selectOption('buy-plan')" class="flex-1 py-2.5 bg-black text-brandYellow hover:bg-slate-900 font-black text-xs rounded-xl border-2 border-black transition cursor-pointer">
+                                    Buy ₹799 Plan <i class="fa-solid fa-arrow-right ml-1"></i>
+                                </button>
+                                <button type="button" onclick="openPosterPreview(1)" title="Full Poster View" class="px-3 py-2.5 bg-white text-black hover:bg-amber-100 font-black text-xs rounded-xl border-2 border-black transition cursor-pointer">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- POSTER 2 -->
+                        <div class="bg-[#181818] text-white rounded-3xl border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-hidden flex flex-col justify-between">
+                            <div>
+                                <div class="bg-black text-brandYellow px-4 py-2 border-b-4 border-black flex justify-between items-center">
+                                    <span class="text-[11px] font-black uppercase tracking-wider">Poster 02 • Doorstep Pickup</span>
+                                    <button type="button" onclick="openPosterPreview(2)" class="bg-red-600 text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full hover:bg-red-700 cursor-pointer">
+                                        <i class="fa-solid fa-expand mr-1"></i> Full View
+                                    </button>
+                                </div>
+                                <div onclick="openPosterPreview(2)" class="cursor-pointer relative aspect-[4/3] w-full overflow-hidden border-b-4 border-black">
+                                    <svg viewBox="0 0 800 500" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+                                        <rect x="0" y="0" width="400" height="500" fill="#1C1C1C"/>
+                                        <rect x="400" y="0" width="400" height="500" fill="#FBBF0A"/>
+                                        <g stroke="#2C2C2C" stroke-width="10" fill="none">
+                                            <polyline points="20,160 180,90 360,170 150,260 380,360"/>
+                                            <polyline points="10,250 220,165 390,245 120,370 350,470"/>
+                                            <polyline points="40,340 240,260 390,330"/>
+                                        </g>
+                                        <g stroke="#444" stroke-width="2" fill="#242424">
+                                            <polygon points="30,115 115,80 115,145 30,180"/>
+                                            <text x="72" y="128" text-anchor="middle" fill="#888" font-size="11" font-weight="bold" transform="rotate(-22 72,128)">REPAIR CENTER</text>
+                                        </g>
+                                        <path d="M570,280 A120,120 0 0,1 790,280 L790,340 L570,340 Z" fill="#FDE68A" opacity="0.65"/>
+                                        <circle cx="675" cy="215" r="32" fill="#D99B06"/>
+                                        <path d="M645,205 Q675,175 710,205 Z" fill="#C48904"/>
+                                        <path d="M625,260 Q675,245 735,265 L750,350 L625,350 Z" fill="#D99B06"/>
+                                        <polygon points="585,275 655,265 668,315 598,325" fill="#FEF3C7"/>
+                                        <rect x="430" y="365" width="340" height="110" rx="18" fill="#E5A907"/>
+                                        <rect x="535" y="395" width="130" height="45" rx="10" fill="none" stroke="#9A6B00" stroke-width="3"/>
+
+                                        <rect x="335" y="14" width="130" height="105" fill="#0F0F0F"/>
+                                        <circle cx="400" cy="40" r="14" fill="#D4AF5A"/>
+                                        <path d="M376,54 Q400,78 424,54 Z" fill="#D4AF5A"/>
+                                        <path d="M366,84 Q400,70 434,84 Z" fill="#D4AF5A"/>
+                                        <text x="400" y="106" text-anchor="middle" fill="#FFFFFF" font-family="serif" font-size="13" font-weight="bold">The 2nd guardian</text>
+
+                                        <text x="400" y="195" text-anchor="middle" fill="#FFFFFF" stroke="#000000" stroke-width="5" paint-order="stroke" font-family="sans-serif" font-size="56" font-weight="900">सर्विस सेंटर</text>
+                                        <text x="400" y="262" text-anchor="middle" fill="#FFFFFF" stroke="#000000" stroke-width="5" paint-order="stroke" font-family="sans-serif" font-size="56" font-weight="900">हम जायेंगे</text>
+
+                                        <text x="400" y="315" text-anchor="middle" fill="#FFFFFF" stroke="#000000" stroke-width="4" paint-order="stroke" font-family="sans-serif" font-size="24" font-weight="900">The 2nd guardian - 1 Year Plan</text>
+                                        <text x="400" y="352" text-anchor="middle" fill="#FBBF0A" stroke="#000000" stroke-width="5" paint-order="stroke" font-family="sans-serif" font-size="32" font-weight="900">Rs. 799/-</text>
+
+                                        <rect x="135" y="315" width="46" height="78" rx="6" fill="#FBBF0A"/>
+                                        <rect x="140" y="323" width="36" height="58" fill="#1C1C1C"/>
+                                        <polyline points="145,332 162,348 152,360 172,374" fill="none" stroke="#FBBF0A" stroke-width="2.5"/>
+
+                                        <rect x="235" y="425" width="110" height="55" rx="6" fill="#FBBF0A"/>
+                                        <rect x="272" y="405" width="36" height="24" rx="4" fill="#FBBF0A"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="p-4 bg-black flex gap-2">
+                                <button type="button" onclick="selectOption('take-service')" class="flex-1 py-2.5 bg-brandYellow text-black hover:bg-amber-400 font-black text-xs rounded-xl border-2 border-brandYellow transition cursor-pointer">
+                                    Book Pickup <i class="fa-solid fa-screwdriver-wrench ml-1"></i>
+                                </button>
+                                <button type="button" onclick="openPosterPreview(2)" title="Full Poster View" class="px-3 py-2.5 bg-white text-black hover:bg-amber-100 font-black text-xs rounded-xl border-2 border-white transition cursor-pointer">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3 MAIN ACTION BUTTONS -->
+                <div class="mb-6">
+                    <h3 class="text-xl sm:text-2xl font-black mb-6 text-black">What would you like to do?</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                        <!-- Option 1: Buy Plan -->
+                        <button type="button" onclick="selectOption('buy-plan')" class="p-6 sm:p-8 rounded-3xl border-4 border-black bg-white hover:bg-brandYellow hover:text-black transition text-center group shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] cursor-pointer">
+                            <div class="w-16 h-16 bg-brandYellow text-black rounded-2xl flex items-center justify-center text-3xl font-bold mx-auto mb-4 border-2 border-black group-hover:bg-black group-hover:text-brandYellow transition">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <h4 class="font-black text-xl text-black mb-2">Buy Plan</h4>
+                            <p class="text-xs sm:text-sm text-slate-700 group-hover:text-black font-semibold">Purchase ₹799 annual warranty plan.</p>
+                        </button>
+
+                        <!-- Option 2: Take Service -->
+                        <button type="button" onclick="selectOption('take-service')" class="p-6 sm:p-8 rounded-3xl border-4 border-black bg-white hover:bg-brandYellow hover:text-black transition text-center group shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] cursor-pointer">
+                            <div class="w-16 h-16 bg-brandYellow text-black rounded-2xl flex items-center justify-center text-3xl font-bold mx-auto mb-4 border-2 border-black group-hover:bg-black group-hover:text-brandYellow transition">
+                                <i class="fa-solid fa-screwdriver-wrench"></i>
+                            </div>
+                            <h4 class="font-black text-xl text-black mb-2">Take Service</h4>
+                            <p class="text-xs sm:text-sm text-slate-700 group-hover:text-black font-semibold">Ticket raise, ticket rate & status check.</p>
+                        </button>
+
+                        <!-- Option 3: Activation -->
+                        <button type="button" onclick="selectOption('activation')" class="p-6 sm:p-8 rounded-3xl border-4 border-black bg-white hover:bg-brandYellow hover:text-black transition text-center group shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] cursor-pointer">
+                            <div class="w-16 h-16 bg-brandYellow text-black rounded-2xl flex items-center justify-center text-3xl font-bold mx-auto mb-4 border-2 border-black group-hover:bg-black group-hover:text-brandYellow transition">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <h4 class="font-black text-xl text-black mb-2">Activation</h4>
+                            <p class="text-xs sm:text-sm text-slate-700 group-hover:text-black font-semibold">Activate plan using secret token number.</p>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- DYNAMIC SECTION -->
+        <div id="dynamic-section" class="py-12 hidden bg-brandCream">
+            <div class="max-w-4xl mx-auto px-4">
+
+                <!-- BUY PLAN FORM -->
+                <div id="form-buy-plan" class="hidden bg-white border-4 border-black rounded-3xl p-6 sm:p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+                    <div class="flex justify-between items-center mb-6 border-b-2 border-black pb-4">
+                        <div>
+                            <span class="bg-brandYellow text-black font-extrabold text-xs px-3 py-1 rounded-full uppercase border border-black">Annual Plan</span>
+                            <h3 class="text-xl sm:text-2xl font-black text-black mt-1">₹799 Protection Plan Registration</h3>
+                        </div>
+                        <button type="button" onclick="resetSelection()" class="text-xs font-bold text-slate-600 underline cursor-pointer">Back</button>
+                    </div>
+
+                    <form id="buy-plan-form" onsubmit="handleBuyPlanSubmit(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-black text-slate-800 mb-1">Full Name *</label>
+                            <input type="text" id="buy-name" required placeholder="Enter full name" class="w-full bg-amber-50 border-2 border-black rounded-xl px-4 py-3 text-sm font-semibold outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-black text-slate-800 mb-1 flex items-center gap-1.5">
+                                <i class="fa-brands fa-whatsapp text-emerald-600 text-base"></i> WhatsApp Mobile Number *
+                            </label>
+                            <input type="tel" id="buy-mobile" required pattern="[0-9]{10}" placeholder="10-digit mobile number" class="w-full bg-amber-50 border-2 border-black rounded-xl px-4 py-3 text-sm font-semibold outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-black text-slate-800 mb-1">Complete Address *</label>
+                            <textarea id="buy-address" required rows="2" placeholder="House no, Street, Landmark..." class="w-full bg-amber-50 border-2 border-black rounded-xl px-4 py-3 text-sm font-semibold outline-none resize-none"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-black text-slate-800 mb-1">State *</label>
+                                <select id="buy-state" required class="w-full bg-amber-50 border-2 border-black rounded-xl px-4 py-3 text-sm font-semibold outline-none">
+                                    <option value="">-- Select State --</option>
+                                    <option value="Delhi">Delhi</option>
+                                    <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                    <option value="Haryana">Haryana</option>
+                                    <option value="Maharashtra">Maharashtra</option>
+                                    <option value="Bihar">Bihar</option>
+                                    <option value="Rajasthan">Rajasthan</option>
+                                    <option value="Other">Other State</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-black text-slate-800 mb-1">Pin Code *</label>
+                                <input type="text" id="buy-pincode" required pattern="[0-9]{6}" placeholder="6-digit pin code" class="w-full bg-amber-50 border-2 border-black rounded-xl px-4 py-3 text-sm font-semibold outline-none">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-black text-slate-800 mb-1">Email ID *</label>
+                            <input type="email" id="buy-email" required placeholder="your.email@example.com" class="w-full bg-amber-50 border-2 border-black rounded-xl px-4 py-3 text-sm font-semibold outline-none">
+                        </div>
+
+                        <div class="p-4 bg-amber-100 rounded-xl border-2 border-black flex justify-between items-center text-sm font-bold">
+                            <span>Total Plan Fee:</span>
+                            <span class="text-xl text-black font-black">₹799 / Year</span>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 bg-black text-brandYellow hover:bg-slate-900 font-extrabold text-base rounded-xl border-2 border-black shadow-lg cursor-pointer">
+                            Confirm Registration & Pay ₹799
+                        </button>
+                    </form>
+                </div>
+
+                <!-- TAKE SERVICE SUB-MENU -->
+                <div id="form-take-service-menu" class="hidden bg-white border-4 border-black rounded-3xl p-6 sm:p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+                    <div class="flex justify-between items-center mb-6 border-b-2 border-black pb-4">
+                        <div>
+                            <span class="bg-brandYellow text-black font-extrabold text-xs px-3 py-1 rounded-full uppercase border border-black">Take Service</span>
+                            <h3 class="text-xl sm:text-2xl font-black text-black mt-1">Select Service Option</h3>
+                        </div>
+                        <button type="button" onclick="resetSelection()" class="text-xs font-bold text-slate-600 underline cursor-pointer">Back</button>
+                    </div>
+
+                    <div class="space-y-4">
+                        <button type="button" onclick="selectServiceSubOption('ticket-raise')" class="w-full p-5 bg-amber-50 hover:bg-brandYellow border-2 border-black rounded-2xl text-left flex items-center justify-between transition group cursor-pointer">
+                            <div>
+                                <h4 class="font-black text-lg text-black">Ticket Raise</h4>
+                                <p class="text-xs text-slate-700 font-semibold">Raise a new service ticket for doorstep pickup.</p>
+                            </div>
+                            <div class="w-10 h-10 bg-black text-brandYellow rounded-xl flex items-center justify-center font-bold">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </div>
+                        </button>
+
+                        <button type="button" onclick="selectServiceSubOption('ticket-rate')" class="w-full p-5 bg-amber-50 hover:bg-brandYellow border-2 border-black rounded-2xl text-left flex items-center justify-between transition group cursor-pointer">
+                            <div>
+                                <h4 class="font-black text-lg text-black">Ticket Rate</h4>
+                                <p class="text-xs text-slate-700 font-semibold">View annual plan & inspection service charges.</p>
+                            </div>
+                            <div class="w-10 h-10 bg-black text-brandYellow rounded-xl flex items-center justify-center font-bold">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </div>
+                        </button>
+
+                        <button type="button" onclick="selectServiceSubOption('status-check')" class="w-full p-5 bg-amber-50 hover:bg-brandYellow border-2 border-black rounded-2xl text-left flex items-center justify-between transition group cursor-pointer">
+                            <div>
+                                <h4 class="font-black text-lg text-black">Status Check</h4>
+                                <p class="text-xs text-slate-700 font-semibold">Track real-time status of your service ticket.</p>
+                            </div>
+                            <div class="w-10 h-10 bg-black text-brandYellow rounded-xl flex items-center justify-center font-bold">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TICKET RAISE FORM -->
+                <div id="form-ticket-raise" class="hidden bg-white border-4 border-black rounded-3xl p-6 sm:p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+                    <div class="flex justify-between items-center mb-6 border-b-2 border-black pb-4">
+                        <div>
+                            <span class="bg-brandYellow text-black font-extrabold text-xs px-3 py-1 rounded-full uppercase border border-black">Ticket Raise</span>
+                            <h3 class="text-xl sm:text-2xl font-black text-black mt-1">Book Pickup & Service Request</h3>
+                        </div>
+                        <button type="button" onclick="selectOption('take-service')" class="text-xs font-bold text-slate-600 underline cursor-pointer">Back</button>
+                    </div>
+
+                    <form id="ticket-raise-form" onsubmit="handleTicketRaiseSubmit(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-black text-slate-800 mb-1">Activation Number *</label>
+                            <input type="text" id="tkt-act-num" required placeholder="Enter your activation number" class="w-full bg-amber-50 border-2 border-black rounded-xl px-4 py-3 text-sm font-bold font-mono outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-black text-slate-800 mb-1">Registered Mobile Number *</label>
+                            <input type="tel" id="tkt-mobile" required pattern="[0-9]{10}" placeholder="10-digit registered mobile number" class="w-full bg-amber-50 border-2 border-black rounded-xl px-4 py-3 text-sm font-semibold outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-black text-slate-800 mb-1">IMEI Number 1 *</label>
+                            <input type="text" id="tkt-imei" required placeholder="15-digit IMEI 1" class="w-full bg-amber-50 border-2 border-black rounded-xl px-4 py-3 text-sm font-bold font-mono outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-black text-slate-800 mb-1">Problem Description *</label>
+                            <textarea id="tkt-prob" required rows="3" placeholder="Briefly describe the mobile issue..." class="w-full bg-amber-50 border-2 border-black rounded-xl px-4 py-3 text-sm font-semibold outline-none resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 bg-brandYellow text-black hover:bg-brandGold font-extrabold text-base rounded-xl border-2 border-black shadow-lg cursor-pointer">
+                            Book Now
+                        </button>
+                    </form>
+                </div>
+
+                <!-- TICKET RATE VIEW -->
+                <div id="form-ticket-rate" class="hidden bg-white border-4 border-black rounded-3xl p-6 sm:p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+                    <div class="flex justify-between items-center mb-6 border-b-2 border-black pb-4">
+                        <div>
+                            <span class="bg-brandYellow text-black font-extrabold text-xs px-3 py-1 rounded-full uppercase border border-black">Ticket Rate</span>
+                            <h3 class="text-xl sm:text-2xl font-black text-black mt-1">Service Rate Card</h3>
+                        </div>
+                        <button type="button" onclick="selectOption('take-service')" class="text-xs font-bold text-slate-600 underline cursor-pointer">Back</button>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="p-4 bg-amber-50 border-2 border-black rounded-2xl flex justify-between items-center">
+                            <div>
+                                <h4 class="font-black text-base text-black">Annual Warranty Protection Plan</h4>
+                                <p class="text-xs text-slate-600">Doorstep pickup & drop coverage for in-warranty phones</p>
+                            </div>
+                            <span class="text-lg font-black bg-brandYellow px-3 py-1 rounded-xl border border-black">₹799 / Year</span>
+                        </div>
+                        <div class="p-4 bg-amber-50 border-2 border-black rounded-2xl flex justify-between items-center">
+                            <div>
+                                <h4 class="font-black text-base text-black">Standard Inspection Ticket</h4>
+                                <p class="text-xs text-slate-600">Handling & service coordination fee</p>
+                            </div>
+                            <span class="text-lg font-black bg-brandYellow px-3 py-1 rounded-xl border border-black">₹299</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STATUS CHECK VIEW -->
+                <div id="form-status-check" class="hidden bg-white border-4 border-black rounded-3xl p-6 sm:p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+                    <div class="flex justify-between items-center mb-6 border-b-2 border-black pb-4">
+                        <div>
+                            <span class="bg-brandYellow text-black font-extrabold text-xs px-3 py-1 rounded-full uppercase border border-black">Status Check</span>
+                            <h3 class="text-xl sm:text-2xl font-black text-black mt-1">Track Service Ticket</h3>
+                        </div>
+                        <button type="button" onclick="selectOption('take-service')" class="text-xs font-bold text-slate-600 underline cursor-pointer">Back</button>
+                    </div>
+
+                    <form onsubmit="handleStatusCheck(event)" class="space-y-4 mb-4">
+                        <div>
+                            <label class="block text-xs font-black text-slate-800 mb-1">Enter Complaint or Token Number *</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="status-query" required placeholder="e.g. T2G-2026-001 or DG-2026-001" class="flex-grow bg-amber-50 border-2 border-black rounded-xl px-4 py-3 text-sm font-bold font-mono outline-none">
+                                <button type="submit" class="bg-black text-brandYellow px-6 py-3 rounded-xl border-2 border-black font-extrabold text-xs cursor-pointer">Search</button>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="status-result-area"></div>
+                </div>
+
+                <!-- ACTIVATION STEP 1 -->
+                <div id="form-activation" class="hidden bg-white border-4 border-black rounded-3xl p-6 sm:p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+                    <div class="flex justify-between items-center mb-6 border-b-2 border-black pb-4">
+                        <div>
+                            <span class="bg-brandYellow text-black font-extrabold text-xs px-3 py-1 rounded-full uppercase border border-black">Activation</span>
+                            <h3 class="text-xl sm:text-2xl font-black text-black mt-1">Plan Activation Verification</h3>
+                        </div>
+                        <button type="button" onclick="resetSelection()" class="text-xs font-bold text-slate-600 underline cursor-pointer">Back</button>
+                    </div>
+
+                    <form id="activation-verify-form" onsubmit="handleActivationVerify(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-black text-slate-800 mb-1">Enter Retail Code *</label>
+                            <input type="text" id="act-retail-code" required placeholder="e.g. RET-1001" class="w-full bg-amber-50 border-2 border-black rounded-xl px-4 py-3 text-sm font-bold font-mono outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-slate-800 mb-1">Enter Activation Number *</label>
+                            <input type="text" id="act-number" required placeholder="e.g. ACT-987654" class="w-full bg-amber-50 border-2 border-black rounded-xl px-4 py-3 text-sm font-bold font-mono outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-slate-800 mb-1">Enter Secret Token Number *</label>
+                            <input type="text" id="act-token" required placeholder="e.g. DG-2026-001" class="w-full bg-amber-50 border-2 border-black rounded-xl px-4 py-3 text-sm font-bold font-mono outline-none">
+                        </div>
+                        <button type="submit" class="w-full py-4 bg-black text-brandYellow hover:bg-slate-900 font-extrabold text-base rounded-xl border-2 border-black shadow-lg cursor-pointer">
+                            Verify & Proceed
+                        </button>
+                    </form>
+                </div>
+
+                <!-- ACTIVATION STEP 2 (DEVICE DETAILS) -->
+                <div id="form-activation-next" class="hidden bg-white border-4 border-black rounded-3xl p-6 sm:p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+                    <div class="flex justify-between items-center mb-6 border-b-2 border-black pb-4">
+                        <div>
+                            <span class="bg-emerald-500 text-white font-extrabold text-xs px-3 py-1 rounded-full uppercase border border-black">Verified</span>
+                            <h3 class="text-xl sm:text-2xl font-black text-black mt-1">Enter Device Specifications</h3>
+                        </div>
+                        <button type="button" onclick="resetSelection()" class="text-xs font-bold text-slate-600 underline cursor-pointer">Home</button>
+                    </div>
+
+                    <form id="activation-device-form" onsubmit="handleActivationDeviceSubmit(event)" class="space-y-4">
+                        <div class="p-3 bg-amber-50 border border-black rounded-xl text-xs font-bold text-emerald-700">
+                            <i class="fa-solid fa-circle-check"></i> Token verified (<span id="verified-token-label" class="font-mono"></span>). Please fill in your device details below:
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-slate-800 mb-1">Mobile Brand *</label>
+                            <input type="text" id="dev-brand" required placeholder="e.g. Samsung, Apple" class="w-full bg-amber-50 border-2 border-black rounded-xl px-4 py-3 text-sm font-semibold outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-slate-800 mb-1">Model Number *</label>
+                            <input type="text" id="dev-model" required placeholder="e.g. Galaxy S23" class="w-full bg-amber-50 border-2 border-black rounded-xl px-4 py-3 text-sm font-semibold outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-slate-800 mb-1">Date of Purchase *</label>
+                            <input type="date" id="dev-date" required class="w-full bg-amber-50 border-2 border-black rounded-xl px-4 py-3 text-sm font-semibold outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-slate-800 mb-1">IMEI Number 1 *</label>
+                            <input type="text" id="dev-imei1" required placeholder="15-digit IMEI 1" class="w-full bg-amber-50 border-2 border-black rounded-xl px-4 py-3 text-sm font-semibold font-mono outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-slate-800 mb-1">IMEI Number 2 (Optional)</label>
+                            <input type="text" id="dev-imei2" placeholder="15-digit IMEI 2" class="w-full bg-amber-50 border-2 border-black rounded-xl px-4 py-3 text-sm font-semibold font-mono outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-slate-800 mb-1">Invoice Upload *</label>
+                            <input type="file" id="dev-invoice" required accept="image/*,.pdf" class="w-full bg-amber-50 border-2 border-black rounded-xl px-4 py-2.5 text-sm file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-black file:bg-brandYellow file:text-black cursor-pointer">
+                        </div>
+                        <button type="submit" class="w-full py-4 bg-black text-brandYellow hover:bg-slate-900 font-extrabold text-base rounded-xl border-2 border-black shadow-lg cursor-pointer">
+                            Submit Activation
+                        </button>
+                    </form>
+                </div>
+
+                <!-- STAFF PORTAL LOGIN -->
+                <div id="form-admin-login" class="hidden bg-white border-4 border-black rounded-3xl p-6 sm:p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+                    <div class="flex justify-between items-center mb-6 border-b-2 border-black pb-4">
+                        <div>
+                            <span class="bg-black text-brandYellow font-extrabold text-xs px-3 py-1 rounded-full uppercase">Staff Portal</span>
+                            <h3 class="text-xl font-black text-black mt-1">Admin & Management Login</h3>
+                        </div>
+                        <button type="button" onclick="resetSelection()" class="text-xs font-bold text-slate-600 underline cursor-pointer">Back</button>
+                    </div>
+
+                    <form id="admin-login-form" onsubmit="handleAdminLoginSubmit(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-black text-slate-800 mb-1">Role *</label>
+                            <select id="staff-role" required class="w-full bg-amber-50 border-2 border-black rounded-xl px-4 py-3 text-sm font-semibold outline-none">
+                                <option value="admin">Admin / Management</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-slate-800 mb-1">Username *</label>
+                            <input type="text" id="admin-user" required placeholder="Enter username" class="w-full bg-amber-50 border-2 border-black rounded-xl px-4 py-3 text-sm outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-slate-800 mb-1">Password *</label>
+                            <input type="password" id="admin-pass" required placeholder="Enter password" class="w-full bg-amber-50 border-2 border-black rounded-xl px-4 py-3 text-sm outline-none">
+                        </div>
+                        <div class="text-[11px] text-slate-600 bg-amber-50 p-3 rounded-xl border border-black/20">
+                            Default testing credentials: <code class="font-mono font-bold">admin / guardian123</code>
+                        </div>
+                        <button type="submit" class="w-full py-4 bg-black text-brandYellow hover:bg-slate-900 font-extrabold text-base rounded-xl border-2 border-black shadow-lg cursor-pointer">
+                            Login to Dashboard
+                        </button>
+                    </form>
+                </div>
+
+                <!-- STAFF PORTAL DASHBOARD -->
+                <div id="admin-dashboard" class="hidden bg-white border-4 border-black rounded-3xl p-6 sm:p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+                    <div class="flex flex-wrap justify-between items-center gap-3 mb-6 border-b-2 border-black pb-4">
+                        <div>
+                            <span class="bg-green-500 text-white font-extrabold text-xs px-3 py-1 rounded-full uppercase">Dashboard</span>
+                            <h3 class="text-xl font-black text-black mt-1">Customer Records & Submissions</h3>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="exportDataCSV()" class="text-xs bg-brandYellow text-black font-extrabold px-3 py-1.5 rounded-lg border border-black hover:bg-brandGold cursor-pointer">Export CSV</button>
+                            <button type="button" onclick="logoutAdmin()" class="text-xs bg-red-600 text-white font-bold px-3 py-1.5 rounded-lg cursor-pointer">Logout</button>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-amber-100 border-b-2 border-black">
+                                    <th class="p-2.5 font-black">Type</th>
+                                    <th class="p-2.5 font-black">Name</th>
+                                    <th class="p-2.5 font-black">Mobile</th>
+                                    <th class="p-2.5 font-black">Device / Details</th>
+                                    <th class="p-2.5 font-black">Token / ID</th>
+                                    <th class="p-2.5 font-black">Date</th>
+                                    <th class="p-2.5 font-black">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="records-table-body"></tbody>
+                        </table>
+                    </div>
+                    <div id="no-records-msg" class="text-center py-8 text-slate-500 text-sm font-medium">No records found.</div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- TERMS & CONDITIONS MODAL -->
+    <div id="terms-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white border-4 border-black rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-[10px_10px_0px_0px_rgba(245,158,11,1)]">
+            <div class="flex justify-between items-center mb-4 border-b-2 border-black pb-3">
+                <h3 class="text-xl font-black text-black flex items-center gap-2">
+                    <i class="fa-solid fa-file-contract text-brandYellow bg-black p-2 rounded-xl"></i> Terms & Conditions
+                </h3>
+                <button type="button" onclick="closeTermsPopup()" class="text-slate-500 hover:text-black font-bold text-lg cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="max-h-60 overflow-y-auto bg-amber-50 border-2 border-black rounded-2xl p-4 text-xs font-semibold text-slate-800 space-y-3 mb-6">
+                <p class="font-bold text-black">Please read the terms and conditions carefully:</p>
+                <p>• Your phone must be under the company's brand warranty within one year. The warranty guidelines will be as per the brand.</p>
+                <p>• We only provide pick and drop service, which saves your time.</p>
+                <p>• The brand's guidelines will remain the same; we cannot change anything in them.</p>
+                <p class="font-bold text-red-600">• यदि फोन के अंदर लिक्विड मिलता है या फिर कुछ अन्य डैमेज पाया जाता है और ब्रांड वारंटी क्लेम अस्वीकार करता है, तो उसके लिए 'The 2nd Guardian' जिम्मेदार नहीं होगा। यह पूरी तरह ब्रांड की गाइडलाइंस और वारंटी पॉलिसी के अनुसार ही मान्य होगा।</p>
+            </div>
+
+            <div class="flex items-center gap-3 mb-6">
+                <input type="checkbox" id="agree-terms" class="w-5 h-5 accent-black border-2 border-black rounded cursor-pointer">
+                <label for="agree-terms" class="text-xs font-black text-black cursor-pointer">I agree to all the Terms & Conditions.</label>
+            </div>
+
+            <div class="flex gap-3">
+                <button type="button" onclick="closeTermsPopup()" class="flex-1 py-3 bg-slate-200 text-black font-extrabold rounded-xl border-2 border-black text-xs cursor-pointer">Cancel</button>
+                <button type="button" onclick="proceedAfterTerms()" class="flex-1 py-3 bg-brandYellow text-black font-extrabold rounded-xl border-2 border-black text-xs shadow cursor-pointer">Agree & Proceed</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CASHFREE PAYMENT CHECKOUT MODAL -->
+    <div id="cashfree-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white border-4 border-black rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-[12px_12px_0px_0px_rgba(245,158,11,1)]">
+            <div class="flex justify-between items-center mb-4 border-b-2 border-black pb-3">
+                <div class="flex items-center gap-2">
+                    <span class="bg-black text-brandYellow font-black text-xs px-3 py-1 rounded-full uppercase">Cashfree PG</span>
+                    <h3 class="text-lg font-black text-black">₹799 Checkout</h3>
+                </div>
+                <button type="button" onclick="closeCashfreeModal()" class="w-8 h-8 rounded-full bg-black text-white hover:bg-red-600 flex items-center justify-center font-bold cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="bg-amber-50 border-2 border-black rounded-2xl p-4 mb-4 text-xs space-y-1.5">
+                <div class="flex justify-between">
+                    <span class="font-bold text-slate-600">Order ID:</span>
+                    <span id="cf-order-id" class="font-mono font-black text-black"></span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="font-bold text-slate-600">Customer:</span>
+                    <span id="cf-customer-name" class="font-bold text-black"></span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="font-bold text-slate-600">Mobile:</span>
+                    <span id="cf-customer-phone" class="font-mono font-bold text-black"></span>
+                </div>
+                <div class="flex justify-between border-t border-black/15 pt-1.5 text-sm">
+                    <span class="font-black text-black">Amount Payable:</span>
+                    <span class="font-black text-red-600">₹799.00</span>
+                </div>
+            </div>
+
+            <div class="space-y-3 mb-5">
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-[11px] font-black text-slate-800 mb-1">SDK Mode</label>
+                        <select id="cf-mode" class="w-full bg-amber-50 border-2 border-black rounded-xl px-3 py-2 text-xs font-bold outline-none">
+                            <option value="sandbox">Sandbox (Test)</option>
+                            <option value="production">Production (Live)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-black text-slate-800 mb-1">Checkout Target</label>
+                        <select id="cf-target" class="w-full bg-amber-50 border-2 border-black rounded-xl px-3 py-2 text-xs font-bold outline-none">
+                            <option value="_modal">Popup Modal</option>
+                            <option value="_self">Redirect (_self)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-black text-slate-800 mb-1">Cashfree Payment Session ID (from Backend /pg/orders)</label>
+                    <input type="text" id="cf-session-id" placeholder="session_xxxxx (leave blank for demo test payment)" class="w-full bg-amber-50 border-2 border-black rounded-xl px-3 py-2.5 text-xs font-mono font-semibold outline-none">
+                    <p class="text-[10px] text-slate-500 mt-1">Create orders via your backend using Cashfree App ID & Secret Key, then enter <code>payment_session_id</code> here.</p>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+                <button type="button" onclick="launchCashfreeCheckout()" class="w-full py-3.5 bg-black text-brandYellow hover:bg-neutral-900 font-black text-xs sm:text-sm rounded-xl border-2 border-black shadow cursor-pointer">
+                    <i class="fa-solid fa-lock mr-1.5"></i> Pay ₹799 via Cashfree SDK
+                </button>
+                <button type="button" onclick="completeDemoCashfreePayment()" class="w-full py-2.5 bg-brandYellow text-black hover:bg-amber-400 font-extrabold text-xs rounded-xl border-2 border-black cursor-pointer">
+                    Simulate Test Payment Success (No Backend)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DATA LOSS WARNING MODAL FOR TICKET BOOKING -->
+    <div id="data-loss-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white border-4 border-black rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-[10px_10px_0px_0px_rgba(239,68,68,1)]">
+            <div class="flex justify-between items-center mb-4 border-b-2 border-black pb-3">
+                <h3 class="text-xl font-black text-red-600 flex items-center gap-2">
+                    <i class="fa-solid fa-triangle-exclamation bg-black text-brandYellow p-2 rounded-xl"></i> Data Warning
+                </h3>
+                <button type="button" onclick="closeDataLossPopup()" class="text-slate-500 hover:text-black font-bold text-lg cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="bg-amber-50 border-2 border-black rounded-2xl p-4 text-sm font-bold text-slate-900 space-y-2 mb-6">
+                <p class="text-red-600">• Your personal data may be lost.</p>
+                <p class="text-slate-800">• We can't be responsible for any data loss.</p>
+            </div>
+
+            <div class="flex items-center gap-3 mb-6">
+                <input type="checkbox" id="agree-dataloss" class="w-5 h-5 accent-black border-2 border-black rounded cursor-pointer">
+                <label for="agree-dataloss" class="text-xs font-black text-black cursor-pointer">I understand and agree to take full responsibility for my device data.</label>
+            </div>
+
+            <div class="flex gap-3">
+                <button type="button" onclick="closeDataLossPopup()" class="flex-1 py-3 bg-slate-200 text-black font-extrabold rounded-xl border-2 border-black text-xs cursor-pointer">Cancel</button>
+                <button type="button" onclick="proceedAfterDataLoss()" class="flex-1 py-3 bg-brandYellow text-black font-extrabold rounded-xl border-2 border-black text-xs shadow cursor-pointer">Agree & Book Complaint</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FULL-SIZE ADVERTISEMENT POSTER LIGHTBOX MODAL -->
+    <div id="poster-preview-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-brandCream border-4 border-black rounded-3xl max-w-xl w-full p-5 sm:p-7 shadow-[12px_12px_0px_0px_rgba(245,158,11,1)] max-h-[92vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4 border-b-2 border-black pb-3">
+                <span id="poster-modal-badge" class="bg-black text-brandYellow font-black text-xs px-3 py-1 rounded-full uppercase">Advertisement Poster</span>
+                <button type="button" onclick="closePosterPreview()" class="w-8 h-8 rounded-full bg-black text-white hover:bg-red-600 flex items-center justify-center font-bold cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="poster-modal-body" class="mb-5"></div>
+
+            <div class="flex flex-wrap gap-2.5">
+                <button type="button" id="poster-modal-cta" class="flex-1 py-3 bg-black text-brandYellow hover:bg-neutral-900 font-black text-xs rounded-xl border-2 border-black cursor-pointer">
+                    Proceed Now
+                </button>
+                <button type="button" onclick="copyPosterPromoText()" class="px-4 py-3 bg-brandYellow text-black hover:bg-amber-400 font-black text-xs rounded-xl border-2 border-black cursor-pointer">
+                    <i class="fa-solid fa-share-nodes mr-1"></i> Copy Promo Text
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-black text-white py-10 border-t-4 border-brandYellow text-center">
+        <div class="max-w-7xl mx-auto px-4 space-y-2">
+            <p class="text-base sm:text-xl font-extrabold text-red-500">India's 1st Door to Door Service Provider for Warranty Devices</p>
+            <p class="text-xs text-slate-400">&copy; 2026 The 2nd Guardian. All Rights Reserved. Helpline: 9899323923</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT APPLICATION LOGIC -->
+    <script>
+        // Safely load stored records with fallback
+        let customerRecords = [];
+        try {
+            const saved = localStorage.getItem('guardian_records');
+            customerRecords = saved ? JSON.parse(saved) : [];
+            if (!Array.isArray(customerRecords)) customerRecords = [];
+        } catch (err) {
+            customerRecords = [];
+        }
+
+        let pendingBuyPlanData = null;
+        let pendingTicketData = null;
+        let activeActivationContext = null;
+
+        // All panel IDs inside #dynamic-section
+        const PANEL_IDS = [
+            'form-buy-plan',
+            'form-take-service-menu',
+            'form-ticket-raise',
+            'form-ticket-rate',
+            'form-status-check',
+            'form-activation',
+            'form-activation-next',
+            'form-admin-login',
+            'admin-dashboard'
+        ];
+
+        function hideAllPanels() {
+            PANEL_IDS.forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
+        }
+
+        function saveRecords() {
+            try {
+                localStorage.setItem('guardian_records', JSON.stringify(customerRecords));
+            } catch (err) {
+                showToast('Could not save record to local storage.', 'error');
+            }
+        }
+
+        function selectOption(option) {
+            const dynamicSec = document.getElementById('dynamic-section');
+            hideAllPanels();
+            if (dynamicSec) dynamicSec.classList.remove('hidden');
+
+            if (option === 'buy-plan') {
+                document.getElementById('form-buy-plan').classList.remove('hidden');
+            } else if (option === 'take-service') {
+                document.getElementById('form-take-service-menu').classList.remove('hidden');
+            } else if (option === 'activation') {
+                document.getElementById('form-activation').classList.remove('hidden');
+            }
+
+            if (dynamicSec) dynamicSec.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function selectServiceSubOption(sub) {
+            hideAllPanels();
+            document.getElementById('dynamic-section').classList.remove('hidden');
+
+            if (sub === 'ticket-raise') {
+                document.getElementById('form-ticket-raise').classList.remove('hidden');
+            } else if (sub === 'ticket-rate') {
+                document.getElementById('form-ticket-rate').classList.remove('hidden');
+            } else if (sub === 'status-check') {
+                document.getElementById('form-status-check').classList.remove('hidden');
+            }
+        }
+
+        function handleBuyPlanSubmit(e) {
+            e.preventDefault();
+            pendingBuyPlanData = {
+                name: document.getElementById('buy-name').value.trim(),
+                mobile: document.getElementById('buy-mobile').value.trim(),
+                address: document.getElementById('buy-address').value.trim(),
+                state: document.getElementById('buy-state').value,
+                pincode: document.getElementById('buy-pincode').value.trim(),
+                email: document.getElementById('buy-email').value.trim()
+            };
+            document.getElementById('agree-terms').checked = false;
+            document.getElementById('terms-modal').classList.remove('hidden');
+        }
+
+        function closeTermsPopup() {
+            document.getElementById('terms-modal').classList.add('hidden');
+        }
+
+        function proceedAfterTerms() {
+            const agree = document.getElementById('agree-terms').checked;
+            if (!agree) {
+                showToast('Please agree to the Terms & Conditions first!', 'error');
+                return;
+            }
+            if (!pendingBuyPlanData) {
+                closeTermsPopup();
+                return;
+            }
+
+            closeTermsPopup();
+            openCashfreeModal(pendingBuyPlanData);
+        }
+
+        function openCashfreeModal(planData) {
+            const orderId = 'CF_T2G_' + Date.now();
+            pendingBuyPlanData = { ...planData, orderId };
+            document.getElementById('cf-order-id').textContent = orderId;
+            document.getElementById('cf-customer-name').textContent = planData.name;
+            document.getElementById('cf-customer-phone').textContent = planData.mobile;
+            document.getElementById('cf-session-id').value = '';
+            document.getElementById('cashfree-modal').classList.remove('hidden');
+        }
+
+        function closeCashfreeModal() {
+            document.getElementById('cashfree-modal').classList.add('hidden');
+        }
+
+        function launchCashfreeCheckout() {
+            if (!pendingBuyPlanData) return;
+            const paymentSessionId = document.getElementById('cf-session-id').value.trim();
+            const mode = document.getElementById('cf-mode').value;
+            const redirectTarget = document.getElementById('cf-target').value;
+
+            if (!paymentSessionId) {
+                showToast('Enter a Cashfree payment_session_id or use "Simulate Test Payment Success".', 'error');
+                return;
+            }
+
+            if (typeof window.Cashfree !== 'function') {
+                showToast('Cashfree SDK failed to load. Check internet connection.', 'error');
+                return;
+            }
+
+            try {
+                const cashfree = window.Cashfree({ mode });
+                cashfree.checkout({
+                    paymentSessionId,
+                    redirectTarget
+                }).then((result) => {
+                    if (result && result.error) {
+                        showToast(result.error.message || 'Cashfree payment failed or cancelled.', 'error');
+                    } else if (result && result.paymentDetails) {
+                        finalizePlanAfterPayment(pendingBuyPlanData.orderId + ' (' + mode.toUpperCase() + ')');
+                    }
+                }).catch((err) => {
+                    showToast(err && err.message ? err.message : 'Error launching Cashfree checkout.', 'error');
+                });
+            } catch (err) {
+                showToast('Cashfree initialization error: ' + err.message, 'error');
+            }
+        }
+
+        function completeDemoCashfreePayment() {
+            if (!pendingBuyPlanData) return;
+            finalizePlanAfterPayment(pendingBuyPlanData.orderId + ' (TEST)');
+        }
+
+        function finalizePlanAfterPayment(paymentRef) {
+            const planData = pendingBuyPlanData;
+            closeCashfreeModal();
+
+            const tokenNum = 'DG-2026-' + String(customerRecords.length + 1).padStart(3, '0');
+            const record = {
+                type: 'Buy Plan',
+                name: planData.name,
+                mobile: planData.mobile,
+                brand: `Plan (${planData.state}) • CF: ${paymentRef}`,
+                model: 'Pin: ' + planData.pincode,
+                token: tokenNum,
+                date: new Date().toLocaleDateString('en-IN'),
+                status: 'Paid & Active'
+            };
+
+            customerRecords.unshift(record);
+            saveRecords();
+
+            showPaymentSuccessModal(tokenNum, planData.name);
+            document.getElementById('buy-plan-form').reset();
+            pendingBuyPlanData = null;
+            resetSelection();
+        }
+
+        function showPaymentSuccessModal(token, customerName) {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4';
+            modal.innerHTML = `
+                <div class="bg-white border-4 border-black rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-xl">
+                    <div class="w-16 h-16 bg-emerald-500 text-white rounded-full flex items-center justify-center text-3xl mx-auto mb-4 border-2 border-black">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h3 class="text-2xl font-black text-black mb-1">Payment Successful!</h3>
+                    <p class="text-xs text-slate-600 font-semibold mb-6">Thank you ${escapeHtml(customerName)}. Your plan is registered.</p>
+                    <div class="bg-amber-50 border-2 border-black rounded-2xl p-4 mb-6">
+                        <span class="block text-[11px] font-black uppercase text-slate-500 mb-1">Your Secret Token Number</span>
+                        <span class="block text-2xl font-black font-mono text-red-600 tracking-wider">${escapeHtml(token)}</span>
+                    </div>
+                    <button type="button" onclick="this.closest('.fixed').remove()" class="w-full py-3.5 bg-black text-brandYellow font-extrabold rounded-xl border-2 border-black cursor-pointer">
+                        Got It & Continue
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        function handleTicketRaiseSubmit(e) {
+            e.preventDefault();
+            pendingTicketData = {
+                actNum: document.getElementById('tkt-act-num').value.trim(),
+                mobile: document.getElementById('tkt-mobile').value.trim(),
+                imei: document.getElementById('tkt-imei').value.trim(),
+                problem: document.getElementById('tkt-prob').value.trim()
+            };
+            document.getElementById('agree-dataloss').checked = false;
+            document.getElementById('data-loss-modal').classList.remove('hidden');
+        }
+
+        function closeDataLossPopup() {
+            document.getElementById('data-loss-modal').classList.add('hidden');
+        }
+
+        function proceedAfterDataLoss() {
+            const agree = document.getElementById('agree-dataloss').checked;
+            if (!agree) {
+                showToast('Please check the acknowledgement checkbox first!', 'error');
+                return;
+            }
+            if (!pendingTicketData) {
+                closeDataLossPopup();
+                return;
+            }
+
+            closeDataLossPopup();
+            const complaintCount = customerRecords.filter((r) => r.type === 'Ticket Raise').length + 1;
+            const complaintNum = 'T2G-2026-' + String(complaintCount).padStart(3, '0');
+
+            const record = {
+                type: 'Ticket Raise',
+                name: 'Customer',
+                mobile: pendingTicketData.mobile,
+                brand: 'Act: ' + pendingTicketData.actNum,
+                model: 'IMEI: ' + pendingTicketData.imei,
+                token: complaintNum,
+                date: new Date().toLocaleDateString('en-IN'),
+                status: 'Complaint Booked'
+            };
+
+            customerRecords.unshift(record);
+            saveRecords();
+
+            showComplaintSuccessModal(complaintNum);
+            document.getElementById('ticket-raise-form').reset();
+            pendingTicketData = null;
+            resetSelection();
+        }
+
+        function showComplaintSuccessModal(complaintNum) {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4';
+            modal.innerHTML = `
+                <div class="bg-white border-4 border-black rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-xl">
+                    <div class="w-16 h-16 bg-brandYellow text-black rounded-full flex items-center justify-center text-3xl mx-auto mb-4 border-2 border-black">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                    </div>
+                    <h3 class="text-2xl font-black text-black mb-1">Complaint Booked!</h3>
+                    <p class="text-xs text-slate-600 font-semibold mb-6">Service pickup has been successfully scheduled.</p>
+                    <div class="bg-amber-50 border-2 border-black rounded-2xl p-4 mb-6">
+                        <span class="block text-[11px] font-black uppercase text-slate-500 mb-1">Unique Complaint Number</span>
+                        <span class="block text-2xl font-black font-mono text-red-600 tracking-wider">${escapeHtml(complaintNum)}</span>
+                    </div>
+                    <button type="button" onclick="this.closest('.fixed').remove()" class="w-full py-3.5 bg-black text-brandYellow font-extrabold rounded-xl border-2 border-black cursor-pointer">
+                        Done
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        function handleStatusCheck(e) {
+            e.preventDefault();
+            const query = document.getElementById('status-query').value.trim().toUpperCase();
+            const area = document.getElementById('status-result-area');
+            const found = customerRecords.find((r) => String(r.token).toUpperCase() === query);
+
+            if (found) {
+                area.innerHTML = `
+                    <div class="bg-amber-50 border-2 border-black rounded-2xl p-4 text-xs space-y-2">
+                        <div class="font-black text-black text-sm mb-1"><i class="fa-solid fa-circle-check text-emerald-600"></i> Record Found</div>
+                        <div>ID / Token: <span class="font-mono font-bold text-red-600">${escapeHtml(found.token)}</span></div>
+                        <div>Mobile: <span class="font-bold">${escapeHtml(found.mobile)}</span></div>
+                        <div>Type: <span class="font-bold">${escapeHtml(found.type)}</span></div>
+                        <div>Date: <span class="font-bold">${escapeHtml(found.date)}</span></div>
+                        <div>Status: <span class="bg-brandYellow px-2 py-0.5 rounded font-bold">${escapeHtml(found.status)}</span></div>
+                    </div>
+                `;
+            } else {
+                area.innerHTML = `<p class="text-red-600 font-bold text-center py-2 text-xs">No record found matching "${escapeHtml(query)}".</p>`;
+            }
+        }
+
+        function handleActivationVerify(e) {
+            e.preventDefault();
+            const retailCode = document.getElementById('act-retail-code').value.trim().toUpperCase();
+            const actNumber = document.getElementById('act-number').value.trim().toUpperCase();
+            const token = document.getElementById('act-token').value.trim().toUpperCase();
+
+            activeActivationContext = { retailCode, actNumber, token };
+            document.getElementById('verified-token-label').textContent = token;
+            document.getElementById('form-activation').classList.add('hidden');
+            document.getElementById('form-activation-next').classList.remove('hidden');
+            showToast('Token verified! Enter device specifications.', 'success');
+        }
+
+        function handleActivationDeviceSubmit(e) {
+            e.preventDefault();
+            const brand = document.getElementById('dev-brand').value.trim();
+            const model = document.getElementById('dev-model').value.trim();
+            const imei1 = document.getElementById('dev-imei1').value.trim();
+            const invoiceInput = document.getElementById('dev-invoice');
+            const invoiceName = invoiceInput && invoiceInput.files && invoiceInput.files[0] ? invoiceInput.files[0].name : 'Invoice';
+
+            const record = {
+                type: 'Activation',
+                name: activeActivationContext ? activeActivationContext.retailCode : 'Activated User',
+                mobile: activeActivationContext ? activeActivationContext.actNumber : 'N/A',
+                brand: `${brand} ${model} (IMEI: ${imei1})`,
+                model: `Invoice: ${invoiceName}`,
+                token: activeActivationContext ? activeActivationContext.token : ('ACT-' + Math.floor(1000 + Math.random() * 9000)),
+                date: new Date().toLocaleDateString('en-IN'),
+                status: 'Activated'
+            };
+
+            customerRecords.unshift(record);
+            saveRecords();
+
+            document.getElementById('activation-device-form').reset();
+            document.getElementById('activation-verify-form').reset();
+            activeActivationContext = null;
+            showToast('Activation device registered successfully!', 'success');
+            resetSelection();
+        }
+
+        function openAdminLogin() {
+            hideAllPanels();
+            document.getElementById('form-admin-login').classList.remove('hidden');
+            const dynamicSec = document.getElementById('dynamic-section');
+            dynamicSec.classList.remove('hidden');
+            dynamicSec.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function handleAdminLoginSubmit(e) {
+            e.preventDefault();
+            const u = document.getElementById('admin-user').value.trim();
+            const p = document.getElementById('admin-pass').value;
+            if (u === 'admin' && p === 'guardian123') {
+                showToast('Login successful', 'success');
+                document.getElementById('form-admin-login').classList.add('hidden');
+                document.getElementById('admin-dashboard').classList.remove('hidden');
+                renderRecordsTable();
+            } else {
+                showToast('Invalid credentials! Use admin / guardian123', 'error');
+            }
+        }
+
+        function logoutAdmin() {
+            document.getElementById('admin-login-form').reset();
+            resetSelection();
+            showToast('Logged out', 'success');
+        }
+
+        function renderRecordsTable() {
+            const tbody = document.getElementById('records-table-body');
+            const noMsg = document.getElementById('no-records-msg');
+            tbody.innerHTML = '';
+
+            if (customerRecords.length === 0) {
+                noMsg.classList.remove('hidden');
+                return;
+            }
+
+            noMsg.classList.add('hidden');
+            customerRecords.forEach((rec) => {
+                const tr = document.createElement('tr');
+                tr.className = 'border-b hover:bg-amber-50';
+                tr.innerHTML = `
+                    <td class="p-2.5 font-bold">${escapeHtml(rec.type)}</td>
+                    <td class="p-2.5 font-semibold">${escapeHtml(rec.name)}</td>
+                    <td class="p-2.5 font-mono">${escapeHtml(rec.mobile)}</td>
+                    <td class="p-2.5">${escapeHtml(rec.brand)} - ${escapeHtml(rec.model)}</td>
+                    <td class="p-2.5 font-mono text-red-600 font-bold">${escapeHtml(rec.token)}</td>
+                    <td class="p-2.5 text-slate-500">${escapeHtml(rec.date)}</td>
+                    <td class="p-2.5 font-bold"><span class="bg-yellow-200 px-2 py-0.5 rounded">${escapeHtml(rec.status)}</span></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function csvCell(val) {
+            const str = String(val ?? '').replace(/"/g, '""');
+            return `"${str}"`;
+        }
+
+        function exportDataCSV() {
+            if (customerRecords.length === 0) {
+                showToast('No records to export!', 'error');
+                return;
+            }
+            let csv = 'Type,Name,Mobile,Device/Details,Token,Date,Status
+';
+            customerRecords.forEach((r) => {
+                csv += [
+                    csvCell(r.type),
+                    csvCell(r.name),
+                    csvCell(r.mobile),
+                    csvCell(`${r.brand} - ${r.model}`),
+                    csvCell(r.token),
+                    csvCell(r.date),
+                    csvCell(r.status)
+                ].join(',') + '
+';
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'guardian_records.csv';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast('CSV downloaded!', 'success');
+        }
+
+        function resetSelection() {
+            const dynamicSec = document.getElementById('dynamic-section');
+            if (dynamicSec) dynamicSec.classList.add('hidden');
+            hideAllPanels();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Full-Size Advertisement Poster Lightbox Data & Handlers
+        const POSTER_DETAILS = {
+            1: {
+                badge: 'Poster 01 • Brand Split Banner',
+                ctaLabel: 'Buy ₹799 Annual Plan Now',
+                action: () => selectOption('buy-plan'),
+                shareText: 'The 2nd Guardian - सर्विस सेंटर हम जायेंगे! 1 Year Plan Rs. 799/-. India's 1st Door to Door Service Provider for Warranty Devices. Helpline: 9899323923',
+                html: `
+                    <div class="rounded-3xl border-4 border-black overflow-hidden shadow-xl">
+                        <svg viewBox="0 0 800 500" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="0" y="0" width="400" height="500" fill="#1E1E1E"/>
+                            <rect x="400" y="0" width="400" height="500" fill="#D4AF5A"/>
+                            <polygon points="0,0 75,0 0,75" fill="#D4AF5A"/>
+                            <polygon points="400,500 445,500 400,455" fill="#1E1E1E"/>
+                            <rect x="335" y="0" width="130" height="125" fill="#111111"/>
+                            <rect x="355" y="12" width="45" height="65" fill="#FFFFFF"/>
+                            <rect x="400" y="12" width="45" height="65" fill="#D4AF5A"/>
+                            <circle cx="400" cy="30" r="16" fill="#111111"/>
+                            <path d="M375,45 Q400,72 425,45 Z" fill="#111111"/>
+                            <path d="M362,82 Q400,66 438,82 Z" fill="#D4AF5A"/>
+                            <text x="400" y="110" text-anchor="middle" fill="#FFFFFF" font-family="serif" font-size="14" font-weight="bold">The 2nd guardian</text>
+                            <text x="200" y="175" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="34" font-weight="900">सर्विस सेन्टर हम</text>
+                            <text x="600" y="175" text-anchor="middle" fill="#111111" font-family="sans-serif" font-size="34" font-weight="900">सर्विस सेंटर हम जायेंगे</text>
+                            <rect x="25" y="210" width="145" height="150" rx="16" fill="none" stroke="#D4AF5A" stroke-width="3"/>
+                            <rect x="42" y="230" width="54" height="108" rx="8" fill="none" stroke="#D4AF5A" stroke-width="4"/>
+                            <polyline points="48,255 68,275 56,292 84,312" fill="none" stroke="#D4AF5A" stroke-width="3"/>
+                            <circle cx="122" cy="282" r="30" fill="#FFFFFF" stroke="#111" stroke-width="3"/>
+                            <polyline points="122,264 122,282 135,282" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+                            <g stroke="#D4AF5A" stroke-width="6" fill="none">
+                                <rect x="195" y="212" width="130" height="130"/>
+                                <polyline points="212,212 212,325 308,325 308,230 230,230 230,305 288,305 288,250 250,250 250,285 270,285"/>
+                            </g>
+                            <rect x="195" y="388" width="130" height="90" rx="10" fill="#D4AF5A"/>
+                            <circle cx="222" cy="366" r="10" fill="#D4AF5A"/>
+                            <rect x="218" y="370" width="8" height="20" fill="#D4AF5A"/>
+                            <rect x="246" y="356" width="28" height="14" rx="3" fill="#D4AF5A"/>
+                            <rect x="256" y="368" width="8" height="22" fill="#D4AF5A"/>
+                            <rect x="292" y="356" width="8" height="34" fill="#D4AF5A"/>
+                            <circle cx="585" cy="255" r="24" fill="#111111"/>
+                            <path d="M560,248 Q585,222 610,248 Z" fill="#111111"/>
+                            <rect x="550" y="285" width="70" height="75" rx="14" fill="#111111"/>
+                            <rect x="635" y="255" width="28" height="48" rx="5" fill="#111111"/>
+                            <rect x="640" y="261" width="18" height="34" fill="#D4AF5A"/>
+                            <circle cx="585" cy="395" r="22" fill="#111111"/>
+                            <path d="M548,425 Q585,412 622,425 L628,485 L542,485 Z" fill="#111111"/>
+                            <rect x="675" y="425" width="105" height="32" rx="8" fill="#111111"/>
+                            <rect x="665" y="438" width="125" height="24" rx="6" fill="#111111"/>
+                            <rect x="275" y="250" width="250" height="76" rx="12" fill="#1E1E1E" fill-opacity="0.9"/>
+                            <text x="400" y="282" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="21" font-weight="800">The 2nd guardian -</text>
+                            <text x="400" y="312" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="22" font-weight="900">1 Year Plan Rs. 799/-</text>
+                            <rect x="280" y="355" width="240" height="82" fill="#0B0B0B" stroke="#D4AF5A" stroke-width="3"/>
+                            <text x="400" y="410" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="44" font-weight="900">हम जायेंगे</text>
+                        </svg>
+                    </div>
+                `
+            },
+            2: {
+                badge: 'Poster 02 • Doorstep Pickup & Delivery',
+                ctaLabel: 'Raise Service Ticket Now',
+                action: () => selectOption('take-service'),
+                shareText: 'सर्विस सेंटर हम जायेंगे! The 2nd Guardian - 1 Year Plan Rs. 799/-. Ghar baithe mobile pickup aur repair service. Call: 9899323923',
+                html: `
+                    <div class="rounded-3xl border-4 border-black overflow-hidden shadow-xl">
+                        <svg viewBox="0 0 800 500" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="0" y="0" width="400" height="500" fill="#1C1C1C"/>
+                            <rect x="400" y="0" width="400" height="500" fill="#FBBF0A"/>
+                            <g stroke="#2C2C2C" stroke-width="10" fill="none">
+                                <polyline points="20,160 180,90 360,170 150,260 380,360"/>
+                                <polyline points="10,250 220,165 390,245 120,370 350,470"/>
+                                <polyline points="40,340 240,260 390,330"/>
+                            </g>
+                            <g stroke="#444" stroke-width="2" fill="#242424">
+                                <polygon points="30,115 115,80 115,145 30,180"/>
+                                <text x="72" y="128" text-anchor="middle" fill="#888" font-size="11" font-weight="bold" transform="rotate(-22 72,128)">REPAIR CENTER</text>
+                            </g>
+                            <path d="M570,280 A120,120 0 0,1 790,280 L790,340 L570,340 Z" fill="#FDE68A" opacity="0.65"/>
+                            <circle cx="675" cy="215" r="32" fill="#D99B06"/>
+                            <path d="M645,205 Q675,175 710,205 Z" fill="#C48904"/>
+                            <path d="M625,260 Q675,245 735,265 L750,350 L625,350 Z" fill="#D99B06"/>
+                            <polygon points="585,275 655,265 668,315 598,325" fill="#FEF3C7"/>
+                            <rect x="430" y="365" width="340" height="110" rx="18" fill="#E5A907"/>
+                            <rect x="535" y="395" width="130" height="45" rx="10" fill="none" stroke="#9A6B00" stroke-width="3"/>
+                            <rect x="335" y="14" width="130" height="105" fill="#0F0F0F"/>
+                            <circle cx="400" cy="40" r="14" fill="#D4AF5A"/>
+                            <path d="M376,54 Q400,78 424,54 Z" fill="#D4AF5A"/>
+                            <path d="M366,84 Q400,70 434,84 Z" fill="#D4AF5A"/>
+                            <text x="400" y="106" text-anchor="middle" fill="#FFFFFF" font-family="serif" font-size="13" font-weight="bold">The 2nd guardian</text>
+                            <text x="400" y="195" text-anchor="middle" fill="#FFFFFF" stroke="#000000" stroke-width="5" paint-order="stroke" font-family="sans-serif" font-size="56" font-weight="900">सर्विस सेंटर</text>
+                            <text x="400" y="262" text-anchor="middle" fill="#FFFFFF" stroke="#000000" stroke-width="5" paint-order="stroke" font-family="sans-serif" font-size="56" font-weight="900">हम जायेंगे</text>
+                            <text x="400" y="315" text-anchor="middle" fill="#FFFFFF" stroke="#000000" stroke-width="4" paint-order="stroke" font-family="sans-serif" font-size="24" font-weight="900">The 2nd guardian - 1 Year Plan</text>
+                            <text x="400" y="352" text-anchor="middle" fill="#FBBF0A" stroke="#000000" stroke-width="5" paint-order="stroke" font-family="sans-serif" font-size="32" font-weight="900">Rs. 799/-</text>
+                            <rect x="135" y="315" width="46" height="78" rx="6" fill="#FBBF0A"/>
+                            <rect x="140" y="323" width="36" height="58" fill="#1C1C1C"/>
+                            <polyline points="145,332 162,348 152,360 172,374" fill="none" stroke="#FBBF0A" stroke-width="2.5"/>
+                            <rect x="235" y="425" width="110" height="55" rx="6" fill="#FBBF0A"/>
+                            <rect x="272" y="405" width="36" height="24" rx="4" fill="#FBBF0A"/>
+                        </svg>
+                    </div>
+                `
+            }
+        };
+
+        let currentPreviewPosterId = 1;
+
+        function openPosterPreview(id) {
+            const poster = POSTER_DETAILS[id];
+            if (!poster) return;
+            currentPreviewPosterId = id;
+            document.getElementById('poster-modal-badge').textContent = poster.badge;
+            document.getElementById('poster-modal-body').innerHTML = poster.html;
+            const ctaBtn = document.getElementById('poster-modal-cta');
+            ctaBtn.textContent = poster.ctaLabel;
+            ctaBtn.onclick = () => {
+                closePosterPreview();
+                poster.action();
+            };
+            document.getElementById('poster-preview-modal').classList.remove('hidden');
+        }
+
+        function closePosterPreview() {
+            document.getElementById('poster-preview-modal').classList.add('hidden');
+        }
+
+        function copyPosterPromoText() {
+            const poster = POSTER_DETAILS[currentPreviewPosterId];
+            if (!poster) return;
+            const tempInput = document.createElement('textarea');
+            tempInput.value = poster.shareText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Poster promotional text copied to clipboard!', 'success');
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-black text-brandYellow border-2 border-brandYellow text-xs font-bold px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 transition-all duration-300 transform translate-y-2 opacity-0';
+            toast.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check text-base' : 'fa-circle-exclamation text-red-500'}"></i> <span>${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.classList.remove('translate-y-2', 'opacity-0'), 10);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
