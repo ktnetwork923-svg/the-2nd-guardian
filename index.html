@@ -30,6 +30,34 @@
                 }
             }
         }
+
+        // Ensure global access & Escape key support for modals
+        window.selectOption = selectOption;
+        window.selectServiceSubOption = selectServiceSubOption;
+        window.resetSelection = resetSelection;
+        window.openAdminLogin = openAdminLogin;
+        window.logoutAdmin = logoutAdmin;
+        window.exportDataCSV = exportDataCSV;
+        window.openPosterPreview = openPosterPreview;
+        window.closePosterPreview = closePosterPreview;
+        window.copyPosterPromoText = copyPosterPromoText;
+        window.closeTermsPopup = closeTermsPopup;
+        window.proceedAfterTerms = proceedAfterTerms;
+        window.closeCashfreeModal = closeCashfreeModal;
+        window.launchCashfreeCheckout = launchCashfreeCheckout;
+        window.completeDemoCashfreePayment = completeDemoCashfreePayment;
+        window.closeDataLossPopup = closeDataLossPopup;
+        window.proceedAfterDataLoss = proceedAfterDataLoss;
+
+        document.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Escape') {
+                closeTermsPopup();
+                closeCashfreeModal();
+                closeDataLossPopup();
+                closePosterPreview();
+            }
+        });
+
     </script>
     <style>
         html { scroll-behavior: smooth; }
@@ -1204,8 +1232,7 @@
                 showToast('No records to export!', 'error');
                 return;
             }
-            let csv = 'Type,Name,Mobile,Device/Details,Token,Date,Status
-';
+            let csv = 'Type,Name,Mobile,Device/Details,Token,Date,Status\n';
             customerRecords.forEach((r) => {
                 csv += [
                     csvCell(r.type),
@@ -1215,8 +1242,7 @@
                     csvCell(r.token),
                     csvCell(r.date),
                     csvCell(r.status)
-                ].join(',') + '
-';
+                ].join(',') + '\n';
             });
 
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -1244,7 +1270,7 @@
                 badge: 'Poster 01 • Brand Split Banner',
                 ctaLabel: 'Buy ₹799 Annual Plan Now',
                 action: () => selectOption('buy-plan'),
-                shareText: 'The 2nd Guardian - सर्विस सेंटर हम जायेंगे! 1 Year Plan Rs. 799/-. India's 1st Door to Door Service Provider for Warranty Devices. Helpline: 9899323923',
+                shareText: 'The 2nd Guardian - सर्विस सेंटर हम जायेंगे! 1 Year Plan Rs. 799/-. India\'s 1st Door to Door Service Provider for Warranty Devices. Helpline: 9899323923',
                 html: `
                     <div class="rounded-3xl border-4 border-black overflow-hidden shadow-xl">
                         <svg viewBox="0 0 800 500" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
@@ -1394,6 +1420,34 @@
                 setTimeout(() => toast.remove(), 300);
             }, 4000);
         }
+
+        // Ensure global access & Escape key support for modals
+        window.selectOption = selectOption;
+        window.selectServiceSubOption = selectServiceSubOption;
+        window.resetSelection = resetSelection;
+        window.openAdminLogin = openAdminLogin;
+        window.logoutAdmin = logoutAdmin;
+        window.exportDataCSV = exportDataCSV;
+        window.openPosterPreview = openPosterPreview;
+        window.closePosterPreview = closePosterPreview;
+        window.copyPosterPromoText = copyPosterPromoText;
+        window.closeTermsPopup = closeTermsPopup;
+        window.proceedAfterTerms = proceedAfterTerms;
+        window.closeCashfreeModal = closeCashfreeModal;
+        window.launchCashfreeCheckout = launchCashfreeCheckout;
+        window.completeDemoCashfreePayment = completeDemoCashfreePayment;
+        window.closeDataLossPopup = closeDataLossPopup;
+        window.proceedAfterDataLoss = proceedAfterDataLoss;
+
+        document.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Escape') {
+                closeTermsPopup();
+                closeCashfreeModal();
+                closeDataLossPopup();
+                closePosterPreview();
+            }
+        });
+
     </script>
 </body>
 </html>
