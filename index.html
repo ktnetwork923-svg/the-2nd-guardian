@@ -658,9 +658,15 @@
                 </div>
             </div>
 
+            <div class="mb-4 text-center">
+                <a id="payu-checkout-link" href="https://u.payu.in/PAYUMN/CrqhDJWTutFo" target="_blank" rel="noopener noreferrer" style="width: 150px; background-color: #E19100; text-align: center; font-weight: 800; padding: 11px 0px; color: white; font-size: 12px; display: inline-block; text-decoration: none; border-radius: 3.229px;">
+                    Buy Now
+                </a>
+            </div>
+
             <div class="mb-5">
-                <label class="block text-[11px] font-black text-slate-800 mb-1">PayU Transaction ID (Optional / Reference)</label>
-                <input type="text" id="payu-txn-input" placeholder="e.g. PAYU-TXN-987654 (optional)" class="w-full bg-amber-50 border-2 border-black rounded-xl px-3 py-2.5 text-xs font-mono font-semibold outline-none">
+                <label class="block text-[11px] font-black text-slate-800 mb-1">PayU Transaction ID *</label>
+                <input type="text" id="payu-txn-input" placeholder="पेमेंट के बाद मिला PayU Transaction ID डालें" class="w-full bg-amber-50 border-2 border-black rounded-xl px-3 py-2.5 text-xs font-mono font-semibold outline-none">
             </div>
 
             <button type="button" onclick="completePayUPayment()" class="w-full py-3.5 bg-black text-brandYellow hover:bg-neutral-900 font-black text-xs sm:text-sm rounded-xl border-2 border-black shadow cursor-pointer">
@@ -767,6 +773,7 @@
     <script>
         const ADMIN_USER = "Sona923";
         const ADMIN_PASS = "Guggu@923";
+        const PAYU_PAYMENT_LINK = "https://u.payu.in/PAYUMN/CrqhDJWTutFo";
 
         let customerRecords = [];
         try {
@@ -883,6 +890,8 @@
             document.getElementById('payu-order-id').textContent = orderId;
             document.getElementById('payu-customer-name').textContent = planData.name;
             document.getElementById('payu-customer-phone').textContent = planData.mobile;
+            const payLinkEl = document.getElementById('payu-checkout-link');
+            if (payLinkEl) payLinkEl.href = PAYU_PAYMENT_LINK;
             document.getElementById('payu-txn-input').value = '';
             document.getElementById('payu-modal').classList.remove('hidden');
         }
@@ -894,8 +903,11 @@
         async function completePayUPayment() {
             if (!pendingBuyPlanData) return;
             const customTxn = document.getElementById('payu-txn-input').value.trim().toUpperCase();
-            const paymentRef = customTxn || pendingBuyPlanData.orderId;
-            await finalizePlanAfterPayment(paymentRef);
+            if (!customTxn) {
+                showToast('कृपया PayU पर पेमेंट के बाद मिला Transaction ID डालें!', 'error');
+                return;
+            }
+            await finalizePlanAfterPayment(customTxn);
         }
 
         async function finalizePlanAfterPayment(paymentRef) {
@@ -1443,6 +1455,6 @@
             }
         });
     </script>
-    <!-- T2G-CLEAN-LIVE-V4 -->
+    <!-- T2G-PAYU-LIVE-V5 -->
 </body>
 </html>
