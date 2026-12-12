@@ -577,9 +577,6 @@
                             <label class="block text-xs font-black text-slate-800 mb-1">Password *</label>
                             <input type="password" id="admin-pass" required placeholder="Enter password" class="w-full bg-amber-50 border-2 border-black rounded-xl px-4 py-3 text-sm outline-none">
                         </div>
-                        <div class="text-[11px] text-slate-600 bg-amber-50 p-3 rounded-xl border border-black/20">
-                            Default testing credentials: <code class="font-mono font-bold">admin / guardian123</code>
-                        </div>
                         <button type="submit" class="w-full py-4 bg-black text-brandYellow hover:bg-slate-900 font-extrabold text-base rounded-xl border-2 border-black shadow-lg cursor-pointer">
                             Login to Dashboard
                         </button>
@@ -814,6 +811,9 @@
 
     <!-- JAVASCRIPT APPLICATION LOGIC -->
     <script>
+        const ADMIN_USER = "Sona923";
+        const ADMIN_PASS = "Guggu@923";
+
         let customerRecords = [];
         try {
             const saved = localStorage.getItem('guardian_records');
@@ -1222,13 +1222,13 @@
             e.preventDefault();
             const u = document.getElementById('admin-user').value.trim();
             const p = document.getElementById('admin-pass').value;
-            if (u === 'admin' && p === 'guardian123') {
+            if (u === ADMIN_USER && p === ADMIN_PASS) {
                 showToast('Login successful', 'success');
                 document.getElementById('form-admin-login').classList.add('hidden');
                 document.getElementById('admin-dashboard').classList.remove('hidden');
                 renderRecordsTable();
             } else {
-                showToast('Invalid credentials! Use admin / guardian123', 'error');
+                showToast('Invalid credentials!', 'error');
             }
         }
 
@@ -1489,6 +1489,6 @@
             }
         });
     </script>
-    <!-- T2G-FIREBASE-PANEL-V2 -->
+    <!-- T2G-FIREBASE-PANEL-V3 -->
 </body>
 </html>
