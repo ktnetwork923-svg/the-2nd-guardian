@@ -261,7 +261,7 @@
                 </div>
 
                 <!-- 3 MAIN ACTION BUTTONS -->
-                <div class="mb-6">
+                <div class="mb-4">
                     <h3 class="text-xl sm:text-2xl font-black mb-6 text-black">What would you like to do?</h3>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
                         <!-- Option 1: Buy Plan -->
@@ -290,29 +290,6 @@
                             <h4 class="font-black text-xl text-black mb-2">Activation</h4>
                             <p class="text-xs sm:text-sm text-slate-700 group-hover:text-black font-semibold">Activate plan using PayU transaction ID.</p>
                         </button>
-                    </div>
-                </div>
-
-                <!-- VISIBLE FIREBASE DATA SAVER PANEL -->
-                <div id="firebase-live-panel" class="max-w-4xl mx-auto mt-10 bg-black text-white border-4 border-brandYellow rounded-3xl p-5 sm:p-6 text-left shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
-                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-500/30 pb-3 mb-4">
-                        <div>
-                            <span class="bg-brandYellow text-black text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase">Firebase Cloud Database</span>
-                            <h4 class="text-base sm:text-lg font-black text-white mt-1">Project: <span class="text-brandYellow font-mono">the-2nd-guardian</span></h4>
-                        </div>
-                        <button type="button" onclick="runFirebaseTestSave()" class="bg-brandYellow text-black hover:bg-amber-400 font-black text-xs px-4 py-2 rounded-xl border-2 border-brandYellow cursor-pointer">
-                            <i class="fa-solid fa-database mr-1"></i> Test Save to Firebase
-                        </button>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                        <div class="bg-neutral-900 border border-amber-500/30 rounded-2xl p-3.5">
-                            <div class="text-amber-300 font-bold mb-1">Firebase Status</div>
-                            <div id="firebase-status-text" class="font-mono font-bold text-white">Connecting to Firestore...</div>
-                        </div>
-                        <div class="bg-neutral-900 border border-amber-500/30 rounded-2xl p-3.5">
-                            <div class="text-amber-300 font-bold mb-1">Last Saved Record</div>
-                            <div id="firebase-last-record" class="font-mono text-slate-200 truncate">Abhi koi naya record save nahi hua</div>
-                        </div>
                     </div>
                 </div>
 
@@ -750,7 +727,7 @@
         </div>
     </footer>
 
-    <!-- FIREBASE FIRESTORE INTEGRATION -->
+    <!-- FIREBASE FIRESTORE BACKGROUND INTEGRATION -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
         import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-analytics.js";
@@ -772,39 +749,16 @@
         } catch (_) {}
         const db = getFirestore(app);
 
-        const statusEl = document.getElementById("firebase-status-text");
-        const lastEl = document.getElementById("firebase-last-record");
-        if (statusEl) {
-            statusEl.textContent = "Ready (Firestore SDK connected)";
-        }
-
         window.saveToFirestoreCollection = async function (collectionName, payload) {
             try {
                 const docRef = await addDoc(collection(db, collectionName), {
                     ...payload,
                     createdAt: serverTimestamp()
                 });
-                if (statusEl) statusEl.textContent = "Saved in " + collectionName + " (" + docRef.id + ")";
-                if (lastEl) lastEl.textContent = collectionName + ": " + (payload.name || payload.token || docRef.id);
                 return { ok: true, id: docRef.id };
             } catch (err) {
                 console.error("Firestore error (" + collectionName + "):", err);
-                if (statusEl) statusEl.textContent = "Error: Firestore Rules ya DB check karein";
                 return { ok: false, error: err };
-            }
-        };
-
-        window.runFirebaseTestSave = async function () {
-            if (statusEl) statusEl.textContent = "Saving test record...";
-            const res = await window.saveToFirestoreCollection("bookings", {
-                type: "Test Entry",
-                name: "Test User",
-                mobile: "9899323923",
-                amount: 799,
-                status: "TEST_OK"
-            });
-            if (res.ok && typeof window.showToast === "function") {
-                window.showToast("Test record Firebase mein save ho gaya! ID: " + res.id, "success");
             }
         };
     </script>
@@ -1489,6 +1443,6 @@
             }
         });
     </script>
-    <!-- T2G-FIREBASE-PANEL-V3 -->
+    <!-- T2G-CLEAN-LIVE-V4 -->
 </body>
 </html>
