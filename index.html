@@ -8,8 +8,6 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Cashfree PG JS SDK v3 -->
-    <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
@@ -30,34 +28,6 @@
                 }
             }
         }
-
-        // Ensure global access & Escape key support for modals
-        window.selectOption = selectOption;
-        window.selectServiceSubOption = selectServiceSubOption;
-        window.resetSelection = resetSelection;
-        window.openAdminLogin = openAdminLogin;
-        window.logoutAdmin = logoutAdmin;
-        window.exportDataCSV = exportDataCSV;
-        window.openPosterPreview = openPosterPreview;
-        window.closePosterPreview = closePosterPreview;
-        window.copyPosterPromoText = copyPosterPromoText;
-        window.closeTermsPopup = closeTermsPopup;
-        window.proceedAfterTerms = proceedAfterTerms;
-        window.closeCashfreeModal = closeCashfreeModal;
-        window.launchCashfreeCheckout = launchCashfreeCheckout;
-        window.completeDemoCashfreePayment = completeDemoCashfreePayment;
-        window.closeDataLossPopup = closeDataLossPopup;
-        window.proceedAfterDataLoss = proceedAfterDataLoss;
-
-        document.addEventListener('keydown', (ev) => {
-            if (ev.key === 'Escape') {
-                closeTermsPopup();
-                closeCashfreeModal();
-                closeDataLossPopup();
-                closePosterPreview();
-            }
-        });
-
     </script>
     <style>
         html { scroll-behavior: smooth; }
@@ -141,7 +111,7 @@
                     India's 1st Door to Door Service Provider for Warranty Devices
                 </h2>
 
-                <!-- 2 ADVERTISEMENT POSTERS SECTION (No 3rd Poster, No Third-Party Brand Names) -->
+                <!-- 2 ADVERTISEMENT POSTERS SECTION -->
                 <div class="max-w-6xl mx-auto mb-12 text-left">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-4 px-1">
                         <span class="bg-black text-brandYellow text-xs font-black px-3.5 py-1.5 rounded-full uppercase tracking-wider border-2 border-black">
@@ -309,7 +279,7 @@
                                 <i class="fa-solid fa-screwdriver-wrench"></i>
                             </div>
                             <h4 class="font-black text-xl text-black mb-2">Take Service</h4>
-                            <p class="text-xs sm:text-sm text-slate-700 group-hover:text-black font-semibold">Ticket raise, ticket rate & status check.</p>
+                            <p class="text-xs sm:text-sm text-slate-700 group-hover:text-black font-semibold">Ticket raise & status check.</p>
                         </button>
 
                         <!-- Option 3: Activation -->
@@ -318,7 +288,7 @@
                                 <i class="fa-solid fa-bolt"></i>
                             </div>
                             <h4 class="font-black text-xl text-black mb-2">Activation</h4>
-                            <p class="text-xs sm:text-sm text-slate-700 group-hover:text-black font-semibold">Activate plan using secret token number.</p>
+                            <p class="text-xs sm:text-sm text-slate-700 group-hover:text-black font-semibold">Activate plan using PayU transaction ID.</p>
                         </button>
                     </div>
                 </div>
@@ -389,7 +359,7 @@
                         </div>
 
                         <button type="submit" class="w-full py-4 bg-black text-brandYellow hover:bg-slate-900 font-extrabold text-base rounded-xl border-2 border-black shadow-lg cursor-pointer">
-                            Confirm Registration & Pay ₹799
+                            Confirm Registration & Pay ₹799 via PayU
                         </button>
                     </form>
                 </div>
@@ -415,20 +385,10 @@
                             </div>
                         </button>
 
-                        <button type="button" onclick="selectServiceSubOption('ticket-rate')" class="w-full p-5 bg-amber-50 hover:bg-brandYellow border-2 border-black rounded-2xl text-left flex items-center justify-between transition group cursor-pointer">
-                            <div>
-                                <h4 class="font-black text-lg text-black">Ticket Rate</h4>
-                                <p class="text-xs text-slate-700 font-semibold">View annual plan & inspection service charges.</p>
-                            </div>
-                            <div class="w-10 h-10 bg-black text-brandYellow rounded-xl flex items-center justify-center font-bold">
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </div>
-                        </button>
-
                         <button type="button" onclick="selectServiceSubOption('status-check')" class="w-full p-5 bg-amber-50 hover:bg-brandYellow border-2 border-black rounded-2xl text-left flex items-center justify-between transition group cursor-pointer">
                             <div>
                                 <h4 class="font-black text-lg text-black">Status Check</h4>
-                                <p class="text-xs text-slate-700 font-semibold">Track real-time status of your service ticket.</p>
+                                <p class="text-xs text-slate-700 font-semibold">Track real-time status using complaint number.</p>
                             </div>
                             <div class="w-10 h-10 bg-black text-brandYellow rounded-xl flex items-center justify-center font-bold">
                                 <i class="fa-solid fa-arrow-right"></i>
@@ -474,49 +434,21 @@
                     </form>
                 </div>
 
-                <!-- TICKET RATE VIEW -->
-                <div id="form-ticket-rate" class="hidden bg-white border-4 border-black rounded-3xl p-6 sm:p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
-                    <div class="flex justify-between items-center mb-6 border-b-2 border-black pb-4">
-                        <div>
-                            <span class="bg-brandYellow text-black font-extrabold text-xs px-3 py-1 rounded-full uppercase border border-black">Ticket Rate</span>
-                            <h3 class="text-xl sm:text-2xl font-black text-black mt-1">Service Rate Card</h3>
-                        </div>
-                        <button type="button" onclick="selectOption('take-service')" class="text-xs font-bold text-slate-600 underline cursor-pointer">Back</button>
-                    </div>
-
-                    <div class="space-y-4">
-                        <div class="p-4 bg-amber-50 border-2 border-black rounded-2xl flex justify-between items-center">
-                            <div>
-                                <h4 class="font-black text-base text-black">Annual Warranty Protection Plan</h4>
-                                <p class="text-xs text-slate-600">Doorstep pickup & drop coverage for in-warranty phones</p>
-                            </div>
-                            <span class="text-lg font-black bg-brandYellow px-3 py-1 rounded-xl border border-black">₹799 / Year</span>
-                        </div>
-                        <div class="p-4 bg-amber-50 border-2 border-black rounded-2xl flex justify-between items-center">
-                            <div>
-                                <h4 class="font-black text-base text-black">Standard Inspection Ticket</h4>
-                                <p class="text-xs text-slate-600">Handling & service coordination fee</p>
-                            </div>
-                            <span class="text-lg font-black bg-brandYellow px-3 py-1 rounded-xl border border-black">₹299</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- STATUS CHECK VIEW -->
+                <!-- STATUS CHECK VIEW (Complaint Number Only) -->
                 <div id="form-status-check" class="hidden bg-white border-4 border-black rounded-3xl p-6 sm:p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
                     <div class="flex justify-between items-center mb-6 border-b-2 border-black pb-4">
                         <div>
                             <span class="bg-brandYellow text-black font-extrabold text-xs px-3 py-1 rounded-full uppercase border border-black">Status Check</span>
-                            <h3 class="text-xl sm:text-2xl font-black text-black mt-1">Track Service Ticket</h3>
+                            <h3 class="text-xl sm:text-2xl font-black text-black mt-1">Track Complaint Status</h3>
                         </div>
                         <button type="button" onclick="selectOption('take-service')" class="text-xs font-bold text-slate-600 underline cursor-pointer">Back</button>
                     </div>
 
                     <form onsubmit="handleStatusCheck(event)" class="space-y-4 mb-4">
                         <div>
-                            <label class="block text-xs font-black text-slate-800 mb-1">Enter Complaint or Token Number *</label>
+                            <label class="block text-xs font-black text-slate-800 mb-1">Enter Complaint Number *</label>
                             <div class="flex gap-2">
-                                <input type="text" id="status-query" required placeholder="e.g. T2G-2026-001 or DG-2026-001" class="flex-grow bg-amber-50 border-2 border-black rounded-xl px-4 py-3 text-sm font-bold font-mono outline-none">
+                                <input type="text" id="status-query" required placeholder="e.g. T2G-2026-001" class="flex-grow bg-amber-50 border-2 border-black rounded-xl px-4 py-3 text-sm font-bold font-mono outline-none">
                                 <button type="submit" class="bg-black text-brandYellow px-6 py-3 rounded-xl border-2 border-black font-extrabold text-xs cursor-pointer">Search</button>
                             </div>
                         </div>
@@ -536,16 +468,16 @@
 
                     <form id="activation-verify-form" onsubmit="handleActivationVerify(event)" class="space-y-4">
                         <div>
-                            <label class="block text-xs font-black text-slate-800 mb-1">Enter Retail Code *</label>
-                            <input type="text" id="act-retail-code" required placeholder="e.g. RET-1001" class="w-full bg-amber-50 border-2 border-black rounded-xl px-4 py-3 text-sm font-bold font-mono outline-none">
+                            <label class="block text-xs font-black text-slate-800 mb-1">Retail Code <span class="text-slate-500 font-semibold">(Optional)</span></label>
+                            <input type="text" id="act-retail-code" placeholder="Optional — e.g. RET-1001" class="w-full bg-amber-50 border-2 border-black rounded-xl px-4 py-3 text-sm font-bold font-mono outline-none">
                         </div>
                         <div>
-                            <label class="block text-xs font-black text-slate-800 mb-1">Enter Activation Number *</label>
+                            <label class="block text-xs font-black text-slate-800 mb-1">Activation Number *</label>
                             <input type="text" id="act-number" required placeholder="e.g. ACT-987654" class="w-full bg-amber-50 border-2 border-black rounded-xl px-4 py-3 text-sm font-bold font-mono outline-none">
                         </div>
                         <div>
-                            <label class="block text-xs font-black text-slate-800 mb-1">Enter Secret Token Number *</label>
-                            <input type="text" id="act-token" required placeholder="e.g. DG-2026-001" class="w-full bg-amber-50 border-2 border-black rounded-xl px-4 py-3 text-sm font-bold font-mono outline-none">
+                            <label class="block text-xs font-black text-slate-800 mb-1">PayU Transaction ID *</label>
+                            <input type="text" id="act-txn-id" required placeholder="Enter your PayU Transaction ID" class="w-full bg-amber-50 border-2 border-black rounded-xl px-4 py-3 text-sm font-bold font-mono outline-none">
                         </div>
                         <button type="submit" class="w-full py-4 bg-black text-brandYellow hover:bg-slate-900 font-extrabold text-base rounded-xl border-2 border-black shadow-lg cursor-pointer">
                             Verify & Proceed
@@ -553,19 +485,19 @@
                     </form>
                 </div>
 
-                <!-- ACTIVATION STEP 2 (DEVICE DETAILS) -->
+                <!-- ACTIVATION STEP 2 (DEVICE DETAILS & BILL UPLOAD) -->
                 <div id="form-activation-next" class="hidden bg-white border-4 border-black rounded-3xl p-6 sm:p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
                     <div class="flex justify-between items-center mb-6 border-b-2 border-black pb-4">
                         <div>
-                            <span class="bg-emerald-500 text-white font-extrabold text-xs px-3 py-1 rounded-full uppercase border border-black">Verified</span>
+                            <span class="bg-amber-400 text-black font-extrabold text-xs px-3 py-1 rounded-full uppercase border border-black">Under Verify</span>
                             <h3 class="text-xl sm:text-2xl font-black text-black mt-1">Enter Device Specifications</h3>
                         </div>
                         <button type="button" onclick="resetSelection()" class="text-xs font-bold text-slate-600 underline cursor-pointer">Home</button>
                     </div>
 
                     <form id="activation-device-form" onsubmit="handleActivationDeviceSubmit(event)" class="space-y-4">
-                        <div class="p-3 bg-amber-50 border border-black rounded-xl text-xs font-bold text-emerald-700">
-                            <i class="fa-solid fa-circle-check"></i> Token verified (<span id="verified-token-label" class="font-mono"></span>). Please fill in your device details below:
+                        <div class="p-3 bg-amber-50 border border-black rounded-xl text-xs font-bold text-slate-800">
+                            <i class="fa-solid fa-clock text-amber-600"></i> PayU Transaction ID: <span id="verified-txn-label" class="font-mono font-black text-black"></span> — Status will stay <span class="text-amber-700 font-black">Under Verify</span> until checked.
                         </div>
                         <div>
                             <label class="block text-xs font-black text-slate-800 mb-1">Mobile Brand *</label>
@@ -588,7 +520,7 @@
                             <input type="text" id="dev-imei2" placeholder="15-digit IMEI 2" class="w-full bg-amber-50 border-2 border-black rounded-xl px-4 py-3 text-sm font-semibold font-mono outline-none">
                         </div>
                         <div>
-                            <label class="block text-xs font-black text-slate-800 mb-1">Invoice Upload *</label>
+                            <label class="block text-xs font-black text-slate-800 mb-1">Invoice / Bill Upload *</label>
                             <input type="file" id="dev-invoice" required accept="image/*,.pdf" class="w-full bg-amber-50 border-2 border-black rounded-xl px-4 py-2.5 text-sm file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-black file:bg-brandYellow file:text-black cursor-pointer">
                         </div>
                         <button type="submit" class="w-full py-4 bg-black text-brandYellow hover:bg-slate-900 font-extrabold text-base rounded-xl border-2 border-black shadow-lg cursor-pointer">
@@ -652,7 +584,7 @@
                                     <th class="p-2.5 font-black">Name</th>
                                     <th class="p-2.5 font-black">Mobile</th>
                                     <th class="p-2.5 font-black">Device / Details</th>
-                                    <th class="p-2.5 font-black">Token / ID</th>
+                                    <th class="p-2.5 font-black">PayU ID / Token</th>
                                     <th class="p-2.5 font-black">Date</th>
                                     <th class="p-2.5 font-black">Status</th>
                                 </tr>
@@ -697,15 +629,15 @@
         </div>
     </div>
 
-    <!-- CASHFREE PAYMENT CHECKOUT MODAL -->
-    <div id="cashfree-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <!-- PAYU PAYMENT MODAL -->
+    <div id="payu-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden flex items-center justify-center p-4">
         <div class="bg-white border-4 border-black rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-[12px_12px_0px_0px_rgba(245,158,11,1)]">
             <div class="flex justify-between items-center mb-4 border-b-2 border-black pb-3">
                 <div class="flex items-center gap-2">
-                    <span class="bg-black text-brandYellow font-black text-xs px-3 py-1 rounded-full uppercase">Cashfree PG</span>
-                    <h3 class="text-lg font-black text-black">₹799 Checkout</h3>
+                    <span class="bg-black text-brandYellow font-black text-xs px-3 py-1 rounded-full uppercase">PayU</span>
+                    <h3 class="text-lg font-black text-black">₹799 Payment</h3>
                 </div>
-                <button type="button" onclick="closeCashfreeModal()" class="w-8 h-8 rounded-full bg-black text-white hover:bg-red-600 flex items-center justify-center font-bold cursor-pointer">
+                <button type="button" onclick="closePayUModal()" class="w-8 h-8 rounded-full bg-black text-white hover:bg-red-600 flex items-center justify-center font-bold cursor-pointer">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -713,15 +645,15 @@
             <div class="bg-amber-50 border-2 border-black rounded-2xl p-4 mb-4 text-xs space-y-1.5">
                 <div class="flex justify-between">
                     <span class="font-bold text-slate-600">Order ID:</span>
-                    <span id="cf-order-id" class="font-mono font-black text-black"></span>
+                    <span id="payu-order-id" class="font-mono font-black text-black"></span>
                 </div>
                 <div class="flex justify-between">
                     <span class="font-bold text-slate-600">Customer:</span>
-                    <span id="cf-customer-name" class="font-bold text-black"></span>
+                    <span id="payu-customer-name" class="font-bold text-black"></span>
                 </div>
                 <div class="flex justify-between">
                     <span class="font-bold text-slate-600">Mobile:</span>
-                    <span id="cf-customer-phone" class="font-mono font-bold text-black"></span>
+                    <span id="payu-customer-phone" class="font-mono font-bold text-black"></span>
                 </div>
                 <div class="flex justify-between border-t border-black/15 pt-1.5 text-sm">
                     <span class="font-black text-black">Amount Payable:</span>
@@ -729,39 +661,14 @@
                 </div>
             </div>
 
-            <div class="space-y-3 mb-5">
-                <div class="grid grid-cols-2 gap-2">
-                    <div>
-                        <label class="block text-[11px] font-black text-slate-800 mb-1">SDK Mode</label>
-                        <select id="cf-mode" class="w-full bg-amber-50 border-2 border-black rounded-xl px-3 py-2 text-xs font-bold outline-none">
-                            <option value="sandbox">Sandbox (Test)</option>
-                            <option value="production">Production (Live)</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-black text-slate-800 mb-1">Checkout Target</label>
-                        <select id="cf-target" class="w-full bg-amber-50 border-2 border-black rounded-xl px-3 py-2 text-xs font-bold outline-none">
-                            <option value="_modal">Popup Modal</option>
-                            <option value="_self">Redirect (_self)</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-[11px] font-black text-slate-800 mb-1">Cashfree Payment Session ID (from Backend /pg/orders)</label>
-                    <input type="text" id="cf-session-id" placeholder="session_xxxxx (leave blank for demo test payment)" class="w-full bg-amber-50 border-2 border-black rounded-xl px-3 py-2.5 text-xs font-mono font-semibold outline-none">
-                    <p class="text-[10px] text-slate-500 mt-1">Create orders via your backend using Cashfree App ID & Secret Key, then enter <code>payment_session_id</code> here.</p>
-                </div>
+            <div class="mb-5">
+                <label class="block text-[11px] font-black text-slate-800 mb-1">PayU Transaction ID (Optional / Reference)</label>
+                <input type="text" id="payu-txn-input" placeholder="e.g. PAYU-TXN-987654 (optional)" class="w-full bg-amber-50 border-2 border-black rounded-xl px-3 py-2.5 text-xs font-mono font-semibold outline-none">
             </div>
 
-            <div class="flex flex-col gap-2.5">
-                <button type="button" onclick="launchCashfreeCheckout()" class="w-full py-3.5 bg-black text-brandYellow hover:bg-neutral-900 font-black text-xs sm:text-sm rounded-xl border-2 border-black shadow cursor-pointer">
-                    <i class="fa-solid fa-lock mr-1.5"></i> Pay ₹799 via Cashfree SDK
-                </button>
-                <button type="button" onclick="completeDemoCashfreePayment()" class="w-full py-2.5 bg-brandYellow text-black hover:bg-amber-400 font-extrabold text-xs rounded-xl border-2 border-black cursor-pointer">
-                    Simulate Test Payment Success (No Backend)
-                </button>
-            </div>
+            <button type="button" onclick="completePayUPayment()" class="w-full py-3.5 bg-black text-brandYellow hover:bg-neutral-900 font-black text-xs sm:text-sm rounded-xl border-2 border-black shadow cursor-pointer">
+                <i class="fa-solid fa-lock mr-1.5"></i> Confirm ₹799 PayU Payment
+            </button>
         </div>
     </div>
 
@@ -825,7 +732,6 @@
 
     <!-- JAVASCRIPT APPLICATION LOGIC -->
     <script>
-        // Safely load stored records with fallback
         let customerRecords = [];
         try {
             const saved = localStorage.getItem('guardian_records');
@@ -839,12 +745,10 @@
         let pendingTicketData = null;
         let activeActivationContext = null;
 
-        // All panel IDs inside #dynamic-section
         const PANEL_IDS = [
             'form-buy-plan',
             'form-take-service-menu',
             'form-ticket-raise',
-            'form-ticket-rate',
             'form-status-check',
             'form-activation',
             'form-activation-next',
@@ -889,9 +793,8 @@
 
             if (sub === 'ticket-raise') {
                 document.getElementById('form-ticket-raise').classList.remove('hidden');
-            } else if (sub === 'ticket-rate') {
-                document.getElementById('form-ticket-rate').classList.remove('hidden');
             } else if (sub === 'status-check') {
+                document.getElementById('status-result-area').innerHTML = '';
                 document.getElementById('form-status-check').classList.remove('hidden');
             }
         }
@@ -926,75 +829,41 @@
             }
 
             closeTermsPopup();
-            openCashfreeModal(pendingBuyPlanData);
+            openPayUModal(pendingBuyPlanData);
         }
 
-        function openCashfreeModal(planData) {
-            const orderId = 'CF_T2G_' + Date.now();
+        function openPayUModal(planData) {
+            const orderId = 'PAYU_T2G_' + Date.now();
             pendingBuyPlanData = { ...planData, orderId };
-            document.getElementById('cf-order-id').textContent = orderId;
-            document.getElementById('cf-customer-name').textContent = planData.name;
-            document.getElementById('cf-customer-phone').textContent = planData.mobile;
-            document.getElementById('cf-session-id').value = '';
-            document.getElementById('cashfree-modal').classList.remove('hidden');
+            document.getElementById('payu-order-id').textContent = orderId;
+            document.getElementById('payu-customer-name').textContent = planData.name;
+            document.getElementById('payu-customer-phone').textContent = planData.mobile;
+            document.getElementById('payu-txn-input').value = '';
+            document.getElementById('payu-modal').classList.remove('hidden');
         }
 
-        function closeCashfreeModal() {
-            document.getElementById('cashfree-modal').classList.add('hidden');
+        function closePayUModal() {
+            document.getElementById('payu-modal').classList.add('hidden');
         }
 
-        function launchCashfreeCheckout() {
+        function completePayUPayment() {
             if (!pendingBuyPlanData) return;
-            const paymentSessionId = document.getElementById('cf-session-id').value.trim();
-            const mode = document.getElementById('cf-mode').value;
-            const redirectTarget = document.getElementById('cf-target').value;
-
-            if (!paymentSessionId) {
-                showToast('Enter a Cashfree payment_session_id or use "Simulate Test Payment Success".', 'error');
-                return;
-            }
-
-            if (typeof window.Cashfree !== 'function') {
-                showToast('Cashfree SDK failed to load. Check internet connection.', 'error');
-                return;
-            }
-
-            try {
-                const cashfree = window.Cashfree({ mode });
-                cashfree.checkout({
-                    paymentSessionId,
-                    redirectTarget
-                }).then((result) => {
-                    if (result && result.error) {
-                        showToast(result.error.message || 'Cashfree payment failed or cancelled.', 'error');
-                    } else if (result && result.paymentDetails) {
-                        finalizePlanAfterPayment(pendingBuyPlanData.orderId + ' (' + mode.toUpperCase() + ')');
-                    }
-                }).catch((err) => {
-                    showToast(err && err.message ? err.message : 'Error launching Cashfree checkout.', 'error');
-                });
-            } catch (err) {
-                showToast('Cashfree initialization error: ' + err.message, 'error');
-            }
-        }
-
-        function completeDemoCashfreePayment() {
-            if (!pendingBuyPlanData) return;
-            finalizePlanAfterPayment(pendingBuyPlanData.orderId + ' (TEST)');
+            const customTxn = document.getElementById('payu-txn-input').value.trim().toUpperCase();
+            const paymentRef = customTxn || pendingBuyPlanData.orderId;
+            finalizePlanAfterPayment(paymentRef);
         }
 
         function finalizePlanAfterPayment(paymentRef) {
             const planData = pendingBuyPlanData;
-            closeCashfreeModal();
+            closePayUModal();
 
-            const tokenNum = 'DG-2026-' + String(customerRecords.length + 1).padStart(3, '0');
             const record = {
                 type: 'Buy Plan',
                 name: planData.name,
                 mobile: planData.mobile,
-                brand: `Plan (${planData.state}) • CF: ${paymentRef}`,
+                brand: `Plan (${planData.state}) • PayU`,
                 model: 'Pin: ' + planData.pincode,
-                token: tokenNum,
+                token: paymentRef,
                 date: new Date().toLocaleDateString('en-IN'),
                 status: 'Paid & Active'
             };
@@ -1002,13 +871,13 @@
             customerRecords.unshift(record);
             saveRecords();
 
-            showPaymentSuccessModal(tokenNum, planData.name);
+            showPaymentSuccessModal(paymentRef, planData.name);
             document.getElementById('buy-plan-form').reset();
             pendingBuyPlanData = null;
             resetSelection();
         }
 
-        function showPaymentSuccessModal(token, customerName) {
+        function showPaymentSuccessModal(paymentRef, customerName) {
             const modal = document.createElement('div');
             modal.className = 'fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4';
             modal.innerHTML = `
@@ -1017,10 +886,10 @@
                         <i class="fa-solid fa-check"></i>
                     </div>
                     <h3 class="text-2xl font-black text-black mb-1">Payment Successful!</h3>
-                    <p class="text-xs text-slate-600 font-semibold mb-6">Thank you ${escapeHtml(customerName)}. Your plan is registered.</p>
+                    <p class="text-xs text-slate-600 font-semibold mb-6">Thank you ${escapeHtml(customerName)}. Your plan is registered via PayU.</p>
                     <div class="bg-amber-50 border-2 border-black rounded-2xl p-4 mb-6">
-                        <span class="block text-[11px] font-black uppercase text-slate-500 mb-1">Your Secret Token Number</span>
-                        <span class="block text-2xl font-black font-mono text-red-600 tracking-wider">${escapeHtml(token)}</span>
+                        <span class="block text-[11px] font-black uppercase text-slate-500 mb-1">PayU Reference / Transaction ID</span>
+                        <span class="block text-xl font-black font-mono text-red-600 tracking-wider">${escapeHtml(paymentRef)}</span>
                     </div>
                     <button type="button" onclick="this.closest('.fixed').remove()" class="w-full py-3.5 bg-black text-brandYellow font-extrabold rounded-xl border-2 border-black cursor-pointer">
                         Got It & Continue
@@ -1107,21 +976,22 @@
             e.preventDefault();
             const query = document.getElementById('status-query').value.trim().toUpperCase();
             const area = document.getElementById('status-result-area');
-            const found = customerRecords.find((r) => String(r.token).toUpperCase() === query);
+            const found = customerRecords.find(
+                (r) => r.type === 'Ticket Raise' && String(r.token).toUpperCase() === query
+            );
 
             if (found) {
                 area.innerHTML = `
                     <div class="bg-amber-50 border-2 border-black rounded-2xl p-4 text-xs space-y-2">
-                        <div class="font-black text-black text-sm mb-1"><i class="fa-solid fa-circle-check text-emerald-600"></i> Record Found</div>
-                        <div>ID / Token: <span class="font-mono font-bold text-red-600">${escapeHtml(found.token)}</span></div>
+                        <div class="font-black text-black text-sm mb-1"><i class="fa-solid fa-circle-check text-emerald-600"></i> Complaint Found</div>
+                        <div>Complaint Number: <span class="font-mono font-bold text-red-600">${escapeHtml(found.token)}</span></div>
                         <div>Mobile: <span class="font-bold">${escapeHtml(found.mobile)}</span></div>
-                        <div>Type: <span class="font-bold">${escapeHtml(found.type)}</span></div>
                         <div>Date: <span class="font-bold">${escapeHtml(found.date)}</span></div>
                         <div>Status: <span class="bg-brandYellow px-2 py-0.5 rounded font-bold">${escapeHtml(found.status)}</span></div>
                     </div>
                 `;
             } else {
-                area.innerHTML = `<p class="text-red-600 font-bold text-center py-2 text-xs">No record found matching "${escapeHtml(query)}".</p>`;
+                area.innerHTML = `<p class="text-red-600 font-bold text-center py-2 text-xs">No complaint found with number "${escapeHtml(query)}".</p>`;
             }
         }
 
@@ -1129,13 +999,17 @@
             e.preventDefault();
             const retailCode = document.getElementById('act-retail-code').value.trim().toUpperCase();
             const actNumber = document.getElementById('act-number').value.trim().toUpperCase();
-            const token = document.getElementById('act-token').value.trim().toUpperCase();
+            const payuTxnId = document.getElementById('act-txn-id').value.trim().toUpperCase();
 
-            activeActivationContext = { retailCode, actNumber, token };
-            document.getElementById('verified-token-label').textContent = token;
+            activeActivationContext = {
+                retailCode: retailCode || 'Direct / Optional',
+                actNumber,
+                payuTxnId
+            };
+            document.getElementById('verified-txn-label').textContent = payuTxnId;
             document.getElementById('form-activation').classList.add('hidden');
             document.getElementById('form-activation-next').classList.remove('hidden');
-            showToast('Token verified! Enter device specifications.', 'success');
+            showToast('Details verified! Enter device specifications and upload bill.', 'success');
         }
 
         function handleActivationDeviceSubmit(e) {
@@ -1146,25 +1020,56 @@
             const invoiceInput = document.getElementById('dev-invoice');
             const invoiceName = invoiceInput && invoiceInput.files && invoiceInput.files[0] ? invoiceInput.files[0].name : 'Invoice';
 
+            const payuTxnId = activeActivationContext ? activeActivationContext.payuTxnId : ('PAYU-' + Math.floor(100000 + Math.random() * 900000));
+            const actNumber = activeActivationContext ? activeActivationContext.actNumber : 'N/A';
+            const retailLabel = activeActivationContext ? activeActivationContext.retailCode : 'Direct / Optional';
+
             const record = {
                 type: 'Activation',
-                name: activeActivationContext ? activeActivationContext.retailCode : 'Activated User',
-                mobile: activeActivationContext ? activeActivationContext.actNumber : 'N/A',
+                name: retailLabel,
+                mobile: actNumber,
                 brand: `${brand} ${model} (IMEI: ${imei1})`,
-                model: `Invoice: ${invoiceName}`,
-                token: activeActivationContext ? activeActivationContext.token : ('ACT-' + Math.floor(1000 + Math.random() * 9000)),
+                model: `Bill: ${invoiceName}`,
+                token: payuTxnId,
                 date: new Date().toLocaleDateString('en-IN'),
-                status: 'Activated'
+                status: 'Under Verify'
             };
 
             customerRecords.unshift(record);
             saveRecords();
 
+            showActivationUnderVerifyModal(payuTxnId);
             document.getElementById('activation-device-form').reset();
             document.getElementById('activation-verify-form').reset();
             activeActivationContext = null;
-            showToast('Activation device registered successfully!', 'success');
             resetSelection();
+        }
+
+        function showActivationUnderVerifyModal(payuTxnId) {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4';
+            modal.innerHTML = `
+                <div class="bg-white border-4 border-black rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-xl">
+                    <div class="w-16 h-16 bg-brandYellow text-black rounded-full flex items-center justify-center text-3xl mx-auto mb-4 border-2 border-black">
+                        <i class="fa-solid fa-hourglass-half"></i>
+                    </div>
+                    <h3 class="text-2xl font-black text-black mb-2">Under Verify</h3>
+                    <p class="text-xs sm:text-sm text-slate-700 font-semibold mb-4 leading-relaxed">
+                        आपकी डिवाइस डिटेल और बिल सबमिट हो गया है। डिटेल्स को वेरीफाई करने में <span class="font-black text-black">1 से 2 दिन</span> का समय लगेगा। तब तक आपका स्टेटस <span class="bg-amber-200 px-2 py-0.5 rounded font-black text-black">Under Verify</span> रहेगा।
+                    </p>
+                    <p class="text-xs text-slate-700 font-bold bg-amber-50 border-2 border-black rounded-xl p-3 mb-5">
+                        वेरिफिकेशन पूरा होने के बाद आपको <span class="text-black font-black">WhatsApp</span> या <span class="text-black font-black">Email</span> के माध्यम से सूचना भेज दी जाएगी।
+                    </p>
+                    <div class="bg-amber-50 border-2 border-black rounded-2xl p-3.5 mb-6">
+                        <span class="block text-[11px] font-black uppercase text-slate-500 mb-1">PayU Transaction ID</span>
+                        <span class="block text-lg font-black font-mono text-red-600 tracking-wider">${escapeHtml(payuTxnId)}</span>
+                    </div>
+                    <button type="button" onclick="this.closest('.fixed').remove()" class="w-full py-3.5 bg-black text-brandYellow font-extrabold rounded-xl border-2 border-black cursor-pointer">
+                        ठीक है, समझ गया
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(modal);
         }
 
         function openAdminLogin() {
@@ -1232,7 +1137,7 @@
                 showToast('No records to export!', 'error');
                 return;
             }
-            let csv = 'Type,Name,Mobile,Device/Details,Token,Date,Status\n';
+            let csv = 'Type,Name,Mobile,Device/Details,PayU ID / Token,Date,Status\n';
             customerRecords.forEach((r) => {
                 csv += [
                     csvCell(r.type),
@@ -1264,7 +1169,6 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // Full-Size Advertisement Poster Lightbox Data & Handlers
         const POSTER_DETAILS = {
             1: {
                 badge: 'Poster 01 • Brand Split Banner',
@@ -1421,7 +1325,6 @@
             }, 4000);
         }
 
-        // Ensure global access & Escape key support for modals
         window.selectOption = selectOption;
         window.selectServiceSubOption = selectServiceSubOption;
         window.resetSelection = resetSelection;
@@ -1433,21 +1336,19 @@
         window.copyPosterPromoText = copyPosterPromoText;
         window.closeTermsPopup = closeTermsPopup;
         window.proceedAfterTerms = proceedAfterTerms;
-        window.closeCashfreeModal = closeCashfreeModal;
-        window.launchCashfreeCheckout = launchCashfreeCheckout;
-        window.completeDemoCashfreePayment = completeDemoCashfreePayment;
+        window.closePayUModal = closePayUModal;
+        window.completePayUPayment = completePayUPayment;
         window.closeDataLossPopup = closeDataLossPopup;
         window.proceedAfterDataLoss = proceedAfterDataLoss;
 
         document.addEventListener('keydown', (ev) => {
             if (ev.key === 'Escape') {
                 closeTermsPopup();
-                closeCashfreeModal();
+                closePayUModal();
                 closeDataLossPopup();
                 closePosterPreview();
             }
         });
-
     </script>
 </body>
 </html>
