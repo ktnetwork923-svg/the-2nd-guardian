@@ -730,6 +730,42 @@
         </div>
     </footer>
 
+    <!-- FIREBASE FIRESTORE INTEGRATION -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-analytics.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyB3-oK-6ix6CmNqg1pHZUD-TdqXJoK0aNM",
+            authDomain: "the-2nd-guardian.firebaseapp.com",
+            projectId: "the-2nd-guardian",
+            storageBucket: "the-2nd-guardian.firebasestorage.app",
+            messagingSenderId: "882827879980",
+            appId: "1:882827879980:web:18e1878232f7251ef0d389",
+            measurementId: "G-8ZY3C0PM0R"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        try {
+            getAnalytics(app);
+        } catch (_) {}
+        const db = getFirestore(app);
+
+        window.saveToFirestoreCollection = async function (collectionName, payload) {
+            try {
+                const docRef = await addDoc(collection(db, collectionName), {
+                    ...payload,
+                    createdAt: serverTimestamp()
+                });
+                return { ok: true, id: docRef.id };
+            } catch (err) {
+                console.error("Firestore error (" + collectionName + "):", err);
+                return { ok: false, error: err };
+            }
+        };
+    </script>
+
     <!-- JAVASCRIPT APPLICATION LOGIC -->
     <script>
         let customerRecords = [];
@@ -768,6 +804,15 @@
                 localStorage.setItem('guardian_records', JSON.stringify(customerRecords));
             } catch (err) {
                 showToast('Could not save record to local storage.', 'error');
+            }
+        }
+
+        async function syncFirestore(collectionName, payload) {
+            if (typeof window.saveToFirestoreCollection === 'function') {
+                const res = await window.saveToFirestoreCollection(collectionName, payload);
+                if (!res.ok) {
+                    showToast('Cloud sync warning: check Firestore setup.', 'error');
+                }
             }
         }
 
@@ -846,17 +891,18 @@
             document.getElementById('payu-modal').classList.add('hidden');
         }
 
-        function completePayUPayment() {
+        async function completePayUPayment() {
             if (!pendingBuyPlanData) return;
             const customTxn = document.getElementById('payu-txn-input').value.trim().toUpperCase();
             const paymentRef = customTxn || pendingBuyPlanData.orderId;
-            finalizePlanAfterPayment(paymentRef);
+            await finalizePlanAfterPayment(paymentRef);
         }
 
-        function finalizePlanAfterPayment(paymentRef) {
+        async function finalizePlanAfterPayment(paymentRef) {
             const planData = pendingBuyPlanData;
             closePayUModal();
 
+            const dateStr = new Date().toLocaleDateString('en-IN');
             const record = {
                 type: 'Buy Plan',
                 name: planData.name,
@@ -864,12 +910,28 @@
                 brand: `Plan (${planData.state}) • PayU`,
                 model: 'Pin: ' + planData.pincode,
                 token: paymentRef,
-                date: new Date().toLocaleDateString('en-IN'),
+                date: dateStr,
                 status: 'Paid & Active'
             };
 
             customerRecords.unshift(record);
             saveRecords();
+
+            await syncFirestore('bookings', {
+                type: 'Buy Plan',
+                name: planData.name,
+                mobile: planData.mobile,
+                address: planData.address,
+                state: planData.state,
+                pincode: planData.pincode,
+                email: planData.email,
+                amount: 799,
+                paymentGateway: 'PayU',
+                paymentId: paymentRef,
+                orderId: planData.orderId,
+                date: dateStr,
+                status: 'Paid & Active'
+            });
 
             showPaymentSuccessModal(paymentRef, planData.name);
             document.getElementById('buy-plan-form').reset();
@@ -915,7 +977,7 @@
             document.getElementById('data-loss-modal').classList.add('hidden');
         }
 
-        function proceedAfterDataLoss() {
+        async function proceedAfterDataLoss() {
             const agree = document.getElementById('agree-dataloss').checked;
             if (!agree) {
                 showToast('Please check the acknowledgement checkbox first!', 'error');
@@ -929,6 +991,7 @@
             closeDataLossPopup();
             const complaintCount = customerRecords.filter((r) => r.type === 'Ticket Raise').length + 1;
             const complaintNum = 'T2G-2026-' + String(complaintCount).padStart(3, '0');
+            const dateStr = new Date().toLocaleDateString('en-IN');
 
             const record = {
                 type: 'Ticket Raise',
@@ -937,12 +1000,23 @@
                 brand: 'Act: ' + pendingTicketData.actNum,
                 model: 'IMEI: ' + pendingTicketData.imei,
                 token: complaintNum,
-                date: new Date().toLocaleDateString('en-IN'),
+                date: dateStr,
                 status: 'Complaint Booked'
             };
 
             customerRecords.unshift(record);
             saveRecords();
+
+            await syncFirestore('tickets', {
+                type: 'Ticket Raise',
+                complaintNumber: complaintNum,
+                activationNumber: pendingTicketData.actNum,
+                mobile: pendingTicketData.mobile,
+                imei: pendingTicketData.imei,
+                problem: pendingTicketData.problem,
+                date: dateStr,
+                status: 'Complaint Booked'
+            });
 
             showComplaintSuccessModal(complaintNum);
             document.getElementById('ticket-raise-form').reset();
@@ -1012,17 +1086,20 @@
             showToast('Details verified! Enter device specifications and upload bill.', 'success');
         }
 
-        function handleActivationDeviceSubmit(e) {
+        async function handleActivationDeviceSubmit(e) {
             e.preventDefault();
             const brand = document.getElementById('dev-brand').value.trim();
             const model = document.getElementById('dev-model').value.trim();
+            const purchaseDate = document.getElementById('dev-date').value;
             const imei1 = document.getElementById('dev-imei1').value.trim();
+            const imei2 = document.getElementById('dev-imei2').value.trim();
             const invoiceInput = document.getElementById('dev-invoice');
             const invoiceName = invoiceInput && invoiceInput.files && invoiceInput.files[0] ? invoiceInput.files[0].name : 'Invoice';
 
             const payuTxnId = activeActivationContext ? activeActivationContext.payuTxnId : ('PAYU-' + Math.floor(100000 + Math.random() * 900000));
             const actNumber = activeActivationContext ? activeActivationContext.actNumber : 'N/A';
             const retailLabel = activeActivationContext ? activeActivationContext.retailCode : 'Direct / Optional';
+            const dateStr = new Date().toLocaleDateString('en-IN');
 
             const record = {
                 type: 'Activation',
@@ -1031,12 +1108,27 @@
                 brand: `${brand} ${model} (IMEI: ${imei1})`,
                 model: `Bill: ${invoiceName}`,
                 token: payuTxnId,
-                date: new Date().toLocaleDateString('en-IN'),
+                date: dateStr,
                 status: 'Under Verify'
             };
 
             customerRecords.unshift(record);
             saveRecords();
+
+            await syncFirestore('activations', {
+                type: 'Activation',
+                retailCode: retailLabel,
+                activationNumber: actNumber,
+                payuTransactionId: payuTxnId,
+                brand,
+                model,
+                purchaseDate,
+                imei1,
+                imei2: imei2 || '',
+                invoiceFileName: invoiceName,
+                date: dateStr,
+                status: 'Under Verify'
+            });
 
             showActivationUnderVerifyModal(payuTxnId);
             document.getElementById('activation-device-form').reset();
