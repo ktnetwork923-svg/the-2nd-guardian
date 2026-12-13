@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Service Status - The 2nd Guardian</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 620px;
+      margin: 28px auto;
+      padding: 0 16px;
+      background: #f8f9fa;
+      color: #111827;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 22px;
+    }
+    .row {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    input {
+      flex: 1;
+      padding: 11px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+    button {
+      padding: 11px 18px;
+      border: none;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    button:hover {
+      opacity: 0.92;
+    }
+    .error {
+      color: #dc2626;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    .steps {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0 0;
+    }
+    .step {
+      padding: 10px 12px;
+      border-left: 4px solid #cbd5e1;
+      margin-bottom: 8px;
+      background: #f8fafc;
+      border-radius: 0 8px 8px 0;
+      color: #64748b;
+    }
+    .step.done {
+      border-left-color: #16a34a;
+      background: #f0fdf4;
+      color: #14532d;
+      font-weight: bold;
+    }
+    .step.current {
+      border-left-color: #2563eb;
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-weight: bold;
+    }
+    .meta {
+      font-size: 14px;
+      color: #334155;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>Track Service Status</h2>
+    <p style="margin: 6px 0 0; color: #475569; font-size: 14px;">
+      Apna Order ID daal kar service ka stage-wise status dekhein.
+    </p>
+    <div class="row">
+      <input id="orderInput" type="text" placeholder="Order ID daalein (e.g. ORD101)" />
+      <button id="checkBtn">Check</button>
+    </div>
+    <div id="errorMsg" class="error"></div>
+  </div>
+
+  <div id="resultCard" class="card" style="display: none;">
+    <div id="orderMeta" class="meta"></div>
+    <ul id="stageList" class="steps"></ul>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, query, where, getDocs, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB3-oK-6ix6CmNqg1pHZUD-TdqXJoK0aNM",
+      authDomain: "the-2nd-guardian.firebaseapp.com",
+      projectId: "the-2nd-guardian",
+      storageBucket: "the-2nd-guardian.firebasestorage.app",
+      messagingSenderId: "882827879980",
+      appId: "1:882827879980:web:18e1878232f7251ef0d389",
+      measurementId: "G-8ZY3C0PM0R"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const stages = [
+      { key: "pickup_scheduled", label: "1. Pickup Scheduled" },
+      { key: "picked_up", label: "2. Device Picked Up" },
+      { key: "at_service_center", label: "3. At Authorized Service Center" },
+      { key: "out_for_delivery", label: "4. Out for Delivery" },
+      { key: "delivered", label: "5. Delivered" }
+    ];
+
+    const orderInput = document.getElementById("orderInput");
+    const checkBtn = document.getElementById("checkBtn");
+    const errorMsg = document.getElementById("errorMsg");
+    const resultCard = document.getElementById("resultCard");
+    const orderMeta = document.getElementById("orderMeta");
+    const stageList = document.getElementById("stageList");
+
+    async function findBookingByOrderId(code) {
+      const q = query(collection(db, "bookings"), where("orderId", "==", code));
+      const snap = await getDocs(q);
+      if (!snap.empty) {
+        return snap.docs[0].data();
+      }
+
+      const directRef = doc(db, "bookings", code);
+      const directSnap = await getDoc(directRef);
+      if (directSnap.exists()) {
+        return directSnap.data();
+      }
+
+      return null;
+    }
+
+    function renderStages(currentStatus) {
+      const currentIndex = stages.findIndex((s) => s.key === currentStatus);
+      stageList.innerHTML = "";
+
+      stages.forEach((stage, idx) => {
+        const li = document.createElement("li");
+        li.className = "step";
+
+        if (currentIndex === -1) {
+          if (stage.key === "pickup_scheduled") {
+            li.classList.add("current");
+          }
+        } else if (idx < currentIndex) {
+          li.classList.add("done");
+        } else if (idx === currentIndex) {
+          li.classList.add(stage.key === "delivered" ? "done" : "current");
+        }
+
+        li.textContent = stage.label;
+        stageList.appendChild(li);
+      });
+    }
+
+    checkBtn.addEventListener("click", async () => {
+      errorMsg.textContent = "";
+      resultCard.style.display = "none";
+
+      const code = orderInput.value.trim();
+      if (!code) {
+        errorMsg.textContent = "Kripya apna Order ID daalein.";
+        return;
+      }
+
+      checkBtn.disabled = true;
+      checkBtn.textContent = "Checking...";
+
+      try {
+        const booking = await findBookingByOrderId(code);
+        if (!booking) {
+          errorMsg.textContent = "Is Order ID ke liye koi booking nahi mili.";
+          return;
+        }
+
+        orderMeta.innerHTML = `
+          <div><strong>Order ID:</strong> ${booking.orderId || code}</div>
+          <div><strong>Customer:</strong> ${booking.name || "-"}</div>
+          <div><strong>Current Stage:</strong> ${booking.status || "pickup_scheduled"}</div>
+        `;
+        renderStages(booking.status || "pickup_scheduled");
+        resultCard.style.display = "block";
+      } catch (err) {
+        errorMsg.textContent = "Status check karne mein problem aayi.";
+      } finally {
+        checkBtn.disabled = false;
+        checkBtn.textContent = "Check";
+      }
+    });
+  </script>
+</body>
+</html>
