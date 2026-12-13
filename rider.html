@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rider Panel - The 2nd Guardian</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 620px; margin: 24px auto; padding: 0 16px; background: #f8f9fa; color: #111; }
+    .box, .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+    input { width: 100%; box-sizing: border-box; padding: 10px; margin: 6px 0 12px; border: 1px solid #cbd5e1; border-radius: 6px; }
+    button { padding: 10px 16px; border: none; border-radius: 6px; background: #0f172a; color: #fff; cursor: pointer; font-size: 14px; }
+    button.secondary { background: #64748b; }
+    button:hover { opacity: 0.92; }
+    .badge { display: inline-block; padding: 4px 8px; border-radius: 4px; background: #e2e8f0; font-size: 12px; font-weight: bold; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+
+  <div id="loginBox" class="box">
+    <h2>Delivery Rider Login</h2>
+    <p>Apne assigned pickup aur delivery orders dekhne aur status update karne ke liye login karein.</p>
+    <label for="email">Email</label>
+    <input id="email" type="email" placeholder="rider@example.com" />
+    <label for="password">Password</label>
+    <input id="password" type="password" placeholder="Password" />
+    <button id="loginBtn">Login</button>
+    <p id="loginError" style="color: #dc2626; margin-top: 10px;"></p>
+  </div>
+
+  <div id="riderPanel" style="display: none;">
+    <div class="topbar">
+      <h2>Mere Assigned Orders</h2>
+      <button id="logoutBtn" class="secondary">Logout</button>
+    </div>
+    <div id="ordersList"></div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, collection, query, where, getDocs, doc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB3-oK-6ix6CmNqg1pHZUD-TdqXJoK0aNM",
+      authDomain: "the-2nd-guardian.firebaseapp.com",
+      projectId: "the-2nd-guardian",
+      storageBucket: "the-2nd-guardian.firebasestorage.app",
+      messagingSenderId: "882827879980",
+      appId: "1:882827879980:web:18e1878232f7251ef0d389",
+      measurementId: "G-8ZY3C0PM0R"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const nextActionByStatus = {
+      pickup_scheduled: { label: "Device Picked Up", nextStatus: "picked_up" },
+      picked_up: { label: "Reached Service Center", nextStatus: "at_service_center" },
+      out_for_delivery: { label: "Mark Delivered", nextStatus: "delivered" }
+    };
+
+    const loginBtn = document.getElementById("loginBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const loginError = document.getElementById("loginError");
+
+    loginBtn.addEventListener("click", async () => {
+      loginError.textContent = "";
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      if (!email || !password) {
+        loginError.textContent = "Kripya email aur password dono daalein.";
+        return;
+      }
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+      } catch (err) {
+        loginError.textContent = "Login fail hua: email ya password check karein.";
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      await signOut(auth);
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        document.getElementById("loginBox").style.display = "block";
+        document.getElementById("riderPanel").style.display = "none";
+        return;
+      }
+      document.getElementById("loginBox").style.display = "none";
+      document.getElementById("riderPanel").style.display = "block";
+      await loadAssignedBookings(user.uid);
+    });
+
+    async function loadAssignedBookings(uid) {
+      const listEl = document.getElementById("ordersList");
+      listEl.innerHTML = "<p>Orders load ho rahe hain...</p>";
+
+      const q = query(collection(db, "bookings"), where("assignedRiderUid", "==", uid));
+      const snapshot = await getDocs(q);
+
+      listEl.innerHTML = "";
+      if (snapshot.empty) {
+        listEl.innerHTML = '<div class="card">Abhi aapko koi order assign nahi hai.</div>';
+        return;
+      }
+
+      snapshot.forEach((docSnap) => {
+        const d = docSnap.data();
+        const currentStatus = d.status || "pickup_scheduled";
+        const action = nextActionByStatus[currentStatus];
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div><strong>Order ID:</strong> ${d.orderId || docSnap.id}</div>
+          <div><strong>Customer:</strong> ${d.name || "-"} (${d.mobile || "-"})</div>
+          <div><strong>Address:</strong> ${d.address || "-"} ${d.pincode ? "- " + d.pincode : ""}</div>
+          <div style="margin-top: 8px;"><strong>Current Status:</strong> <span class="badge">${currentStatus}</span></div>
+          <div style="margin-top: 12px;">
+            ${
+              action
+                ? `<button data-docid="${docSnap.id}" data-next="${action.nextStatus}">${action.label}</button>`
+                : `<small style="color: #475569;">Is status par rider ka koi agla action pending nahi hai.</small>`
+            }
+          </div>
+        `;
+
+        const btn = card.querySelector("button");
+        if (btn) {
+          btn.addEventListener("click", async () => {
+            btn.disabled = true;
+            btn.textContent = "Updating...";
+            await updateDoc(doc(db, "bookings", btn.dataset.docid), {
+              status: btn.dataset.nextStatus,
+              updatedAt: serverTimestamp()
+            });
+            await loadAssignedBookings(uid);
+          });
+        }
+
+        listEl.appendChild(card);
+      });
+    }
+  </script>
+</body>
+</html>
