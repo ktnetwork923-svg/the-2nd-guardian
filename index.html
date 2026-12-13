@@ -4,11 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The 2nd Guardian | Service Center Hum Jayenge</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <script>
@@ -50,15 +47,12 @@
 </head>
 <body class="bg-brandCream text-zinc-900 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-brandYellow selection:text-black">
 
-    <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
 
     <!-- MODERN STICKY HEADER -->
     <header class="sticky top-0 z-40 glass-dark text-white border-b border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
-
-                <!-- Logo & Brand Name -->
                 <a href="#home" onclick="resetSelection()" class="flex items-center gap-3.5 group">
                     <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brandGold via-brandYellow to-amber-700 p-[1.5px] shadow-lg shadow-amber-500/15">
                         <div class="w-full h-full rounded-[14px] bg-zinc-950 flex items-center justify-center">
@@ -75,7 +69,6 @@
                     </div>
                 </a>
 
-                <!-- Helpline & Staff Portal -->
                 <div class="flex items-center gap-2.5 sm:gap-4">
                     <a href="tel:9899323923" class="hidden sm:inline-flex items-center gap-2 text-xs font-bold text-zinc-200 hover:text-brandYellow bg-white/5 hover:bg-white/10 px-3.5 py-2 rounded-xl border border-white/10 transition">
                         <i class="fa-solid fa-phone text-brandYellow text-xs"></i>
@@ -86,22 +79,17 @@
                         <span>Staff Portal</span>
                     </button>
                 </div>
-
             </div>
         </div>
     </header>
 
     <!-- MAIN CONTENT -->
     <main class="flex-grow">
-        <!-- PREMIUM HERO SECTION -->
         <section id="home" class="relative overflow-hidden bg-zinc-950 text-white border-b border-zinc-800/80">
-            <!-- Subtle Ambient Glow -->
             <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[680px] h-[280px] bg-amber-500/15 blur-3xl rounded-full pointer-events-none"></div>
 
             <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-
-                    <!-- Left Column: Brand Value & Hindi Tagline -->
                     <div class="lg:col-span-7 text-left space-y-5">
                         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-amber-400/25 text-amber-300 text-xs font-semibold">
                             <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
@@ -134,7 +122,6 @@
                         </div>
                     </div>
 
-                    <!-- Right Column: Sleek ₹799 Plan Card -->
                     <div class="lg:col-span-5">
                         <div class="rounded-3xl bg-gradient-to-b from-zinc-900 to-zinc-950 border border-amber-400/30 p-6 sm:p-7 shadow-2xl">
                             <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
@@ -172,7 +159,6 @@
                             </button>
                         </div>
                     </div>
-
                 </div>
             </div>
         </section>
@@ -180,8 +166,6 @@
         <!-- ACTION CARDS & POSTERS SECTION -->
         <section class="py-12 sm:py-16">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-
-                <!-- 3 MAIN ACTION BUTTONS -->
                 <div class="mb-14">
                     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
                         <div>
@@ -192,7 +176,6 @@
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <!-- Option 1: Buy Plan -->
                         <button type="button" onclick="selectOption('buy-plan')" class="group text-left bg-white rounded-2xl p-6 sm:p-7 border border-zinc-200/90 hover:border-amber-400 card-elevated transition-all cursor-pointer">
                             <div class="flex items-center justify-between mb-5">
                                 <div class="w-12 h-12 rounded-2xl bg-amber-50 group-hover:bg-brandYellow text-amber-700 group-hover:text-zinc-950 flex items-center justify-center text-xl transition border border-amber-200/70">
@@ -206,7 +189,6 @@
                             <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed">Purchase the ₹799 annual doorstep service plan via PayU.</p>
                         </button>
 
-                        <!-- Option 2: Take Service -->
                         <button type="button" onclick="selectOption('take-service')" class="group text-left bg-white rounded-2xl p-6 sm:p-7 border border-zinc-200/90 hover:border-amber-400 card-elevated transition-all cursor-pointer">
                             <div class="flex items-center justify-between mb-5">
                                 <div class="w-12 h-12 rounded-2xl bg-amber-50 group-hover:bg-brandYellow text-amber-700 group-hover:text-zinc-950 flex items-center justify-center text-xl transition border border-amber-200/70">
@@ -220,7 +202,6 @@
                             <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed">Raise a pickup ticket or check live complaint status.</p>
                         </button>
 
-                        <!-- Option 3: Activation -->
                         <button type="button" onclick="selectOption('activation')" class="group text-left bg-white rounded-2xl p-6 sm:p-7 border border-zinc-200/90 hover:border-amber-400 card-elevated transition-all cursor-pointer">
                             <div class="flex items-center justify-between mb-5">
                                 <div class="w-12 h-12 rounded-2xl bg-amber-50 group-hover:bg-brandYellow text-amber-700 group-hover:text-zinc-950 flex items-center justify-center text-xl transition border border-amber-200/70">
@@ -247,7 +228,6 @@
                     </div>
 
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                        <!-- POSTER 1 -->
                         <div class="bg-zinc-950 text-white rounded-2xl border border-zinc-800 overflow-hidden shadow-lg flex flex-col justify-between">
                             <div>
                                 <div class="bg-zinc-900/90 px-4 py-3 border-b border-zinc-800 flex justify-between items-center">
@@ -268,46 +248,9 @@
                                         <circle cx="400" cy="30" r="16" fill="#111111"/>
                                         <path d="M375,45 Q400,72 425,45 Z" fill="#111111"/>
                                         <path d="M362,82 Q400,66 438,82 Z" fill="#D4AF5A"/>
-                                        <g font-family="sans-serif" font-weight="bold" font-size="11" text-anchor="middle">
-                                            <rect x="18" y="135" width="82" height="72" fill="#D8DEE9" stroke="#334155" stroke-width="2"/>
-                                            <rect x="18" y="135" width="82" height="22" fill="#475569"/>
-                                            <text x="59" y="150" fill="#FFFFFF" font-size="9">SERVICE SHOP</text>
-                                            <text x="59" y="172" fill="#1E293B" font-size="9">CENTER</text>
-
-                                            <rect x="108" y="122" width="90" height="75" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
-                                            <rect x="108" y="122" width="90" height="22" fill="#334155"/>
-                                            <text x="153" y="137" fill="#FFFFFF" font-size="9">REPAIR HUB</text>
-                                            <text x="153" y="158" fill="#1E293B" font-size="9">SERVICE CENTER</text>
-
-                                            <rect x="206" y="110" width="92" height="78" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
-                                            <rect x="206" y="110" width="92" height="20" fill="#475569"/>
-                                            <text x="252" y="124" fill="#FFFFFF" font-size="9">SERVICE POINT</text>
-                                            <rect x="206" y="130" width="92" height="22" fill="#1E293B"/>
-                                            <text x="252" y="145" fill="#FFFFFF" font-size="9">CARE CENTER</text>
-                                        </g>
-
-                                        <rect x="195" y="388" width="130" height="90" rx="10" fill="#D4AF5A"/>
-                                        <circle cx="222" cy="366" r="10" fill="#D4AF5A"/>
-                                        <rect x="218" y="370" width="8" height="20" fill="#D4AF5A"/>
-                                        <rect x="246" y="356" width="28" height="14" rx="3" fill="#D4AF5A"/>
-                                        <rect x="256" y="368" width="8" height="22" fill="#D4AF5A"/>
-                                        <rect x="292" y="356" width="8" height="34" fill="#D4AF5A"/>
-
-                                        <circle cx="585" cy="255" r="24" fill="#111111"/>
-                                        <path d="M560,248 Q585,222 610,248 Z" fill="#111111"/>
-                                        <rect x="550" y="285" width="70" height="75" rx="14" fill="#111111"/>
-                                        <rect x="635" y="255" width="28" height="48" rx="5" fill="#111111"/>
-                                        <rect x="640" y="261" width="18" height="34" fill="#D4AF5A"/>
-
-                                        <circle cx="585" cy="395" r="22" fill="#111111"/>
-                                        <path d="M548,425 Q585,412 622,425 L628,485 L542,485 Z" fill="#111111"/>
-                                        <rect x="675" y="425" width="105" height="32" rx="8" fill="#111111"/>
-                                        <rect x="665" y="438" width="125" height="24" rx="6" fill="#111111"/>
-
                                         <rect x="275" y="250" width="250" height="76" rx="12" fill="#1E1E1E" fill-opacity="0.92"/>
                                         <text x="400" y="282" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="21" font-weight="800">The 2nd guardian -</text>
                                         <text x="400" y="312" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="22" font-weight="900">1 Year Plan Rs. 799/-</text>
-
                                         <rect x="280" y="355" width="240" height="82" fill="#0B0B0B" stroke="#D4AF5A" stroke-width="3"/>
                                         <text x="400" y="410" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="44" font-weight="900">हम जायेंगे</text>
                                     </svg>
@@ -323,7 +266,6 @@
                             </div>
                         </div>
 
-                        <!-- POSTER 2 -->
                         <div class="bg-zinc-950 text-white rounded-2xl border border-zinc-800 overflow-hidden shadow-lg flex flex-col justify-between">
                             <div>
                                 <div class="bg-zinc-900/90 px-4 py-3 border-b border-zinc-800 flex justify-between items-center">
@@ -336,41 +278,10 @@
                                     <svg viewBox="0 0 800 500" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
                                         <rect x="0" y="0" width="400" height="500" fill="#1C1C1C"/>
                                         <rect x="400" y="0" width="400" height="500" fill="#FBBF0A"/>
-                                        <g stroke="#2C2C2C" stroke-width="10" fill="none">
-                                            <polyline points="20,160 180,90 360,170 150,260 380,360"/>
-                                            <polyline points="10,250 220,165 390,245 120,370 350,470"/>
-                                            <polyline points="40,340 240,260 390,330"/>
-                                        </g>
-                                        <g stroke="#444" stroke-width="2" fill="#242424">
-                                            <polygon points="30,115 115,80 115,145 30,180"/>
-                                            <text x="72" y="128" text-anchor="middle" fill="#888" font-size="11" font-weight="bold" transform="rotate(-22 72,128)">REPAIR CENTER</text>
-                                        </g>
-                                        <path d="M570,280 A120,120 0 0,1 790,280 L790,340 L570,340 Z" fill="#FDE68A" opacity="0.65"/>
-                                        <circle cx="675" cy="215" r="32" fill="#D99B06"/>
-                                        <path d="M645,205 Q675,175 710,205 Z" fill="#C48904"/>
-                                        <path d="M625,260 Q675,245 735,265 L750,350 L625,350 Z" fill="#D99B06"/>
-                                        <polygon points="585,275 655,265 668,315 598,325" fill="#FEF3C7"/>
-                                        <rect x="430" y="365" width="340" height="110" rx="18" fill="#E5A907"/>
-                                        <rect x="535" y="395" width="130" height="45" rx="10" fill="none" stroke="#9A6B00" stroke-width="3"/>
-
-                                        <rect x="335" y="14" width="130" height="105" fill="#0F0F0F"/>
-                                        <circle cx="400" cy="40" r="14" fill="#D4AF5A"/>
-                                        <path d="M376,54 Q400,78 424,54 Z" fill="#D4AF5A"/>
-                                        <path d="M366,84 Q400,70 434,84 Z" fill="#D4AF5A"/>
-                                        <text x="400" y="106" text-anchor="middle" fill="#FFFFFF" font-family="serif" font-size="13" font-weight="bold">The 2nd guardian</text>
-
                                         <text x="400" y="195" text-anchor="middle" fill="#FFFFFF" stroke="#000000" stroke-width="5" paint-order="stroke" font-family="sans-serif" font-size="56" font-weight="900">सर्विस सेंटर</text>
                                         <text x="400" y="262" text-anchor="middle" fill="#FFFFFF" stroke="#000000" stroke-width="5" paint-order="stroke" font-family="sans-serif" font-size="56" font-weight="900">हम जायेंगे</text>
-
                                         <text x="400" y="315" text-anchor="middle" fill="#FFFFFF" stroke="#000000" stroke-width="4" paint-order="stroke" font-family="sans-serif" font-size="24" font-weight="900">The 2nd guardian - 1 Year Plan</text>
                                         <text x="400" y="352" text-anchor="middle" fill="#FBBF0A" stroke="#000000" stroke-width="5" paint-order="stroke" font-family="sans-serif" font-size="32" font-weight="900">Rs. 799/-</text>
-
-                                        <rect x="135" y="315" width="46" height="78" rx="6" fill="#FBBF0A"/>
-                                        <rect x="140" y="323" width="36" height="58" fill="#1C1C1C"/>
-                                        <polyline points="145,332 162,348 152,360 172,374" fill="none" stroke="#FBBF0A" stroke-width="2.5"/>
-
-                                        <rect x="235" y="425" width="110" height="55" rx="6" fill="#FBBF0A"/>
-                                        <rect x="272" y="405" width="36" height="24" rx="4" fill="#FBBF0A"/>
                                     </svg>
                                 </div>
                             </div>
@@ -385,7 +296,6 @@
                         </div>
                     </div>
                 </div>
-
             </div>
         </section>
 
@@ -408,19 +318,16 @@
                             <label class="block text-xs font-bold text-zinc-700 mb-1.5">Full Name *</label>
                             <input type="text" id="buy-name" required placeholder="Enter full name" class="w-full bg-zinc-50 focus:bg-white border border-zinc-300 focus:border-amber-500 rounded-xl px-4 py-3 text-sm font-medium outline-none transition">
                         </div>
-
                         <div>
                             <label class="block text-xs font-bold text-zinc-700 mb-1.5 flex items-center gap-1.5">
                                 <i class="fa-brands fa-whatsapp text-emerald-600 text-base"></i> WhatsApp Mobile Number *
                             </label>
                             <input type="tel" id="buy-mobile" required pattern="[0-9]{10}" placeholder="10-digit mobile number" class="w-full bg-zinc-50 focus:bg-white border border-zinc-300 focus:border-amber-500 rounded-xl px-4 py-3 text-sm font-medium outline-none transition">
                         </div>
-
                         <div>
                             <label class="block text-xs font-bold text-zinc-700 mb-1.5">Complete Address *</label>
                             <textarea id="buy-address" required rows="2" placeholder="House no, Street, Landmark..." class="w-full bg-zinc-50 focus:bg-white border border-zinc-300 focus:border-amber-500 rounded-xl px-4 py-3 text-sm font-medium outline-none resize-none transition"></textarea>
                         </div>
-
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-xs font-bold text-zinc-700 mb-1.5">State *</label>
@@ -440,17 +347,14 @@
                                 <input type="text" id="buy-pincode" required pattern="[0-9]{6}" placeholder="6-digit pin code" class="w-full bg-zinc-50 focus:bg-white border border-zinc-300 focus:border-amber-500 rounded-xl px-4 py-3 text-sm font-medium outline-none transition">
                             </div>
                         </div>
-
                         <div>
                             <label class="block text-xs font-bold text-zinc-700 mb-1.5">Email ID *</label>
                             <input type="email" id="buy-email" required placeholder="your.email@example.com" class="w-full bg-zinc-50 focus:bg-white border border-zinc-300 focus:border-amber-500 rounded-xl px-4 py-3 text-sm font-medium outline-none transition">
                         </div>
-
                         <div class="p-4 bg-amber-50/80 rounded-2xl border border-amber-200 flex justify-between items-center text-sm font-bold">
                             <span class="text-zinc-700">Total Plan Fee:</span>
                             <span class="text-xl text-zinc-950 font-black">₹799 / Year</span>
                         </div>
-
                         <button type="submit" class="w-full py-3.5 bg-zinc-950 hover:bg-zinc-800 text-brandYellow font-extrabold text-sm rounded-xl shadow-md transition cursor-pointer">
                             Confirm Registration & Pay ₹799 via PayU
                         </button>
@@ -505,22 +409,18 @@
                             <label class="block text-xs font-bold text-zinc-700 mb-1.5">Activation Number *</label>
                             <input type="text" id="tkt-act-num" required placeholder="Enter your activation number" class="w-full bg-zinc-50 focus:bg-white border border-zinc-300 focus:border-amber-500 rounded-xl px-4 py-3 text-sm font-bold font-mono outline-none transition">
                         </div>
-
                         <div>
                             <label class="block text-xs font-bold text-zinc-700 mb-1.5">Registered Mobile Number *</label>
                             <input type="tel" id="tkt-mobile" required pattern="[0-9]{10}" placeholder="10-digit registered mobile number" class="w-full bg-zinc-50 focus:bg-white border border-zinc-300 focus:border-amber-500 rounded-xl px-4 py-3 text-sm font-medium outline-none transition">
                         </div>
-
                         <div>
                             <label class="block text-xs font-bold text-zinc-700 mb-1.5">IMEI Number 1 *</label>
                             <input type="text" id="tkt-imei" required placeholder="15-digit IMEI 1" class="w-full bg-zinc-50 focus:bg-white border border-zinc-300 focus:border-amber-500 rounded-xl px-4 py-3 text-sm font-bold font-mono outline-none transition">
                         </div>
-
                         <div>
                             <label class="block text-xs font-bold text-zinc-700 mb-1.5">Problem Description *</label>
                             <textarea id="tkt-prob" required rows="3" placeholder="Briefly describe the mobile issue..." class="w-full bg-zinc-50 focus:bg-white border border-zinc-300 focus:border-amber-500 rounded-xl px-4 py-3 text-sm font-medium outline-none resize-none transition"></textarea>
                         </div>
-
                         <button type="submit" class="w-full py-3.5 bg-brandYellow hover:bg-brandGold text-zinc-950 font-extrabold text-sm rounded-xl shadow-md transition cursor-pointer">
                             Book Now
                         </button>
@@ -622,12 +522,12 @@
                     </form>
                 </div>
 
-                <!-- STAFF PORTAL LOGIN -->
+                <!-- STAFF PORTAL LOGIN (FIREBASE AUTH) -->
                 <div id="form-admin-login" class="hidden max-w-xl mx-auto bg-white border border-zinc-200 rounded-3xl p-6 sm:p-9 shadow-xl">
                     <div class="flex justify-between items-center mb-6 border-b border-zinc-100 pb-4">
                         <div>
                             <span class="bg-zinc-950 text-brandYellow font-bold text-xs px-3 py-1 rounded-full">Staff Portal</span>
-                            <h3 class="text-xl font-extrabold text-zinc-950 mt-1.5">Admin & Management Login</h3>
+                            <h3 class="text-xl font-extrabold text-zinc-950 mt-1.5">Admin Firebase Login</h3>
                         </div>
                         <button type="button" onclick="resetSelection()" class="text-xs font-bold text-zinc-500 hover:text-zinc-900 px-3 py-1.5 rounded-lg bg-zinc-100 cursor-pointer">Back</button>
                     </div>
@@ -640,14 +540,14 @@
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-zinc-700 mb-1.5">Username *</label>
-                            <input type="text" id="admin-user" required placeholder="Enter username" class="w-full bg-zinc-50 focus:bg-white border border-zinc-300 focus:border-amber-500 rounded-xl px-4 py-3 text-sm outline-none transition">
+                            <label class="block text-xs font-bold text-zinc-700 mb-1.5">Admin Email (Firebase Auth) *</label>
+                            <input type="email" id="admin-user" required placeholder="Enter Firebase admin email" class="w-full bg-zinc-50 focus:bg-white border border-zinc-300 focus:border-amber-500 rounded-xl px-4 py-3 text-sm outline-none transition">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-zinc-700 mb-1.5">Password *</label>
                             <input type="password" id="admin-pass" required placeholder="Enter password" class="w-full bg-zinc-50 focus:bg-white border border-zinc-300 focus:border-amber-500 rounded-xl px-4 py-3 text-sm outline-none transition">
                         </div>
-                        <button type="submit" class="w-full py-3.5 bg-zinc-950 hover:bg-zinc-800 text-brandYellow font-extrabold text-sm rounded-xl shadow-md transition cursor-pointer">
+                        <button type="submit" id="admin-login-btn" class="w-full py-3.5 bg-zinc-950 hover:bg-zinc-800 text-brandYellow font-extrabold text-sm rounded-xl shadow-md transition cursor-pointer">
                             Login to Dashboard
                         </button>
                     </form>
@@ -657,9 +557,9 @@
                 <div id="admin-dashboard" class="hidden bg-white border border-zinc-200 rounded-3xl p-6 sm:p-8 shadow-xl">
                     <div class="flex flex-wrap justify-between items-center gap-3 mb-6 border-b border-zinc-100 pb-4">
                         <div>
-                            <span class="bg-emerald-100 text-emerald-800 font-bold text-xs px-3 py-1 rounded-full">Dashboard</span>
+                            <span class="bg-emerald-100 text-emerald-800 font-bold text-xs px-3 py-1 rounded-full">Live Firestore Sync</span>
                             <h3 class="text-xl font-extrabold text-zinc-950 mt-1.5">Customer Records & Status Control</h3>
-                            <p id="dashboard-sync-status" class="text-xs font-medium text-zinc-500 mt-0.5">Cloud records ready</p>
+                            <p id="dashboard-sync-status" class="text-xs font-medium text-zinc-500 mt-0.5">Waiting for Firebase Admin session...</p>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
                             <button type="button" onclick="refreshAdminRecordsFromCloud()" class="text-xs bg-zinc-100 hover:bg-zinc-200 text-zinc-900 font-bold px-3.5 py-2 rounded-xl transition cursor-pointer">
@@ -693,7 +593,7 @@
         </div>
     </main>
 
-    <!-- TERMS & CONDITIONS MODAL -->
+    <!-- MODALS -->
     <div id="terms-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden flex items-center justify-center p-4">
         <div class="bg-white border border-zinc-200 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl">
             <div class="flex justify-between items-center mb-4 border-b border-zinc-100 pb-3">
@@ -703,7 +603,6 @@
                 </h3>
                 <button type="button" onclick="closeTermsPopup()" class="w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-700 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
             </div>
-
             <div class="max-h-60 overflow-y-auto bg-zinc-50 border border-zinc-200 rounded-2xl p-4 text-xs font-medium text-zinc-700 space-y-3 mb-5">
                 <p class="font-bold text-zinc-950">Please read the terms and conditions carefully:</p>
                 <p>• Your phone must be under the company's brand warranty within one year. The warranty guidelines will be as per the brand.</p>
@@ -711,12 +610,10 @@
                 <p>• The brand's guidelines will remain the same; we cannot change anything in them.</p>
                 <p class="font-semibold text-rose-700">• यदि फोन के अंदर लिक्विड मिलता है या फिर कुछ अन्य डैमेज पाया जाता है और ब्रांड वारंटी क्लेम अस्वीकार करता है, तो उसके लिए 'The 2nd Guardian' जिम्मेदार नहीं होगा। यह पूरी तरह ब्रांड की गाइडलाइंस और वारंटी पॉलिसी के अनुसार ही मान्य होगा।</p>
             </div>
-
             <div class="flex items-center gap-3 mb-5">
                 <input type="checkbox" id="agree-terms" class="w-4 h-4 accent-zinc-950 rounded cursor-pointer">
                 <label for="agree-terms" class="text-xs font-bold text-zinc-800 cursor-pointer">I agree to all the Terms & Conditions.</label>
             </div>
-
             <div class="flex gap-3">
                 <button type="button" onclick="closeTermsPopup()" class="flex-1 py-3 bg-zinc-100 hover:bg-zinc-200 text-zinc-800 font-bold rounded-xl text-xs transition cursor-pointer">Cancel</button>
                 <button type="button" onclick="proceedAfterTerms()" class="flex-1 py-3 bg-brandYellow hover:bg-brandGold text-zinc-950 font-extrabold rounded-xl text-xs shadow transition cursor-pointer">Agree & Proceed</button>
@@ -724,7 +621,6 @@
         </div>
     </div>
 
-    <!-- PAYU PAYMENT MODAL -->
     <div id="payu-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
         <div class="bg-white border border-zinc-200 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl">
             <div class="flex justify-between items-center mb-4 border-b border-zinc-100 pb-3">
@@ -736,7 +632,6 @@
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-
             <div class="bg-zinc-50 border border-zinc-200 rounded-2xl p-4 mb-4 text-xs space-y-2">
                 <div class="flex justify-between">
                     <span class="font-semibold text-zinc-500">Order ID:</span>
@@ -755,25 +650,21 @@
                     <span class="font-black text-amber-700">₹799.00</span>
                 </div>
             </div>
-
             <div class="mb-4 text-center">
                 <a id="payu-checkout-link" href="https://u.payu.in/PAYUMN/CrqhDJWTutFo" target="_blank" rel="noopener noreferrer" style="width: 150px; background-color: #E19100; text-align: center; font-weight: 800; padding: 11px 0px; color: white; font-size: 12px; display: inline-block; text-decoration: none; border-radius: 3.229px;">
                     Buy Now
                 </a>
             </div>
-
             <div class="mb-5">
                 <label class="block text-xs font-bold text-zinc-700 mb-1.5">PayU Transaction ID *</label>
                 <input type="text" id="payu-txn-input" placeholder="पेमेंट के बाद मिला PayU Transaction ID डालें" class="w-full bg-zinc-50 focus:bg-white border border-zinc-300 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-xs font-mono font-semibold outline-none transition">
             </div>
-
             <button type="button" onclick="completePayUPayment()" class="w-full py-3.5 bg-zinc-950 hover:bg-zinc-800 text-brandYellow font-extrabold text-xs sm:text-sm rounded-xl shadow-md transition cursor-pointer">
                 <i class="fa-solid fa-lock mr-1.5"></i> Confirm ₹799 PayU Payment
             </button>
         </div>
     </div>
 
-    <!-- DATA LOSS WARNING MODAL FOR TICKET BOOKING -->
     <div id="data-loss-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden flex items-center justify-center p-4">
         <div class="bg-white border border-zinc-200 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl">
             <div class="flex justify-between items-center mb-4 border-b border-zinc-100 pb-3">
@@ -783,17 +674,14 @@
                 </h3>
                 <button type="button" onclick="closeDataLossPopup()" class="w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-700 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
             </div>
-
             <div class="bg-zinc-50 border border-zinc-200 rounded-2xl p-4 text-xs sm:text-sm font-semibold text-zinc-800 space-y-2 mb-5">
                 <p class="text-rose-600 font-bold">• Your personal data may be lost.</p>
                 <p class="text-zinc-700">• We can't be responsible for any data loss.</p>
             </div>
-
             <div class="flex items-center gap-3 mb-5">
                 <input type="checkbox" id="agree-dataloss" class="w-4 h-4 accent-zinc-950 rounded cursor-pointer">
                 <label for="agree-dataloss" class="text-xs font-bold text-zinc-800 cursor-pointer">I understand and agree to take full responsibility for my device data.</label>
             </div>
-
             <div class="flex gap-3">
                 <button type="button" onclick="closeDataLossPopup()" class="flex-1 py-3 bg-zinc-100 hover:bg-zinc-200 text-zinc-800 font-bold rounded-xl text-xs transition cursor-pointer">Cancel</button>
                 <button type="button" onclick="proceedAfterDataLoss()" class="flex-1 py-3 bg-brandYellow hover:bg-brandGold text-zinc-950 font-extrabold rounded-xl text-xs shadow transition cursor-pointer">Agree & Book Complaint</button>
@@ -801,7 +689,6 @@
         </div>
     </div>
 
-    <!-- FULL-SIZE ADVERTISEMENT POSTER LIGHTBOX MODAL -->
     <div id="poster-preview-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden flex items-center justify-center p-4">
         <div class="bg-white border border-zinc-200 rounded-3xl max-w-xl w-full p-5 sm:p-7 shadow-2xl max-h-[92vh] overflow-y-auto">
             <div class="flex justify-between items-center mb-4 border-b border-zinc-100 pb-3">
@@ -810,9 +697,7 @@
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-
             <div id="poster-modal-body" class="mb-5"></div>
-
             <div class="flex flex-wrap gap-2.5">
                 <button type="button" id="poster-modal-cta" class="flex-1 py-3 bg-zinc-950 hover:bg-zinc-800 text-brandYellow font-extrabold text-xs rounded-xl transition cursor-pointer">
                     Proceed Now
@@ -824,7 +709,6 @@
         </div>
     </div>
 
-    <!-- FOOTER -->
     <footer class="bg-zinc-950 text-white py-10 border-t border-zinc-800 text-center">
         <div class="max-w-7xl mx-auto px-4 space-y-2">
             <p class="text-sm sm:text-base font-bold text-amber-400">India's 1st Door to Door Service Provider for Warranty Devices</p>
@@ -832,17 +716,25 @@
         </div>
     </footer>
 
-    <!-- FIREBASE FIRESTORE INTEGRATION (SAVE, FETCH & STATUS UPDATE) -->
+    <!-- FIREBASE AUTH + FIRESTORE REAL-TIME SYNC -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
         import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-analytics.js";
+        import {
+            getAuth,
+            signInWithEmailAndPassword,
+            signOut,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
         import {
             getFirestore,
             collection,
             addDoc,
             getDocs,
             doc,
+            getDoc,
             updateDoc,
+            onSnapshot,
             serverTimestamp
         } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
@@ -860,7 +752,54 @@
         try {
             getAnalytics(app);
         } catch (_) {}
+        const auth = getAuth(app);
         const db = getFirestore(app);
+
+        let liveBuckets = { bookings: [], tickets: [], activations: [] };
+        let unsubscribers = [];
+
+        function stopLiveListeners() {
+            unsubscribers.forEach((unsub) => {
+                try { unsub(); } catch (_) {}
+            });
+            unsubscribers = [];
+        }
+
+        function rebuildAndRenderLiveRecords() {
+            const merged = [
+                ...liveBuckets.bookings,
+                ...liveBuckets.tickets,
+                ...liveBuckets.activations
+            ];
+            merged.sort((a, b) => String(b.id).localeCompare(String(a.id)));
+            window.setSyncedRecordsFromCloud(merged, "Live synced via Firestore onSnapshot");
+        }
+
+        async function checkIsAdminUser(user) {
+            if (!user) return false;
+            try {
+                const snap = await getDoc(doc(db, "users", user.uid));
+                return snap.exists() && snap.data()?.role === "admin";
+            } catch (err) {
+                console.error("Admin role check error:", err);
+                return false;
+            }
+        }
+
+        window.firebaseAdminLogin = async function (email, password) {
+            const cred = await signInWithEmailAndPassword(auth, email, password);
+            const isAdmin = await checkIsAdminUser(cred.user);
+            if (!isAdmin) {
+                await signOut(auth);
+                throw new Error("Is account ke paas Firestore 'admin' role nahi hai.");
+            }
+            return cred.user;
+        };
+
+        window.firebaseAdminLogout = async function () {
+            stopLiveListeners();
+            await signOut(auth);
+        };
 
         window.saveToFirestoreCollection = async function (collectionName, payload) {
             try {
@@ -961,12 +900,40 @@
                 return { ok: false, error: err };
             }
         };
+
+        function startAdminRealtimeListeners() {
+            stopLiveListeners();
+            const cols = ["bookings", "tickets", "activations"];
+            cols.forEach((colName) => {
+                const unsub = onSnapshot(
+                    collection(db, colName),
+                    (snap) => {
+                        liveBuckets[colName] = snap.docs.map((docSnap) => mapDocToRecord(colName, docSnap));
+                        rebuildAndRenderLiveRecords();
+                    },
+                    (err) => {
+                        console.error("Live listener error (" + colName + "):", err);
+                        window.setSyncStatusText("Live sync error: " + err.message);
+                    }
+                );
+                unsubscribers.push(unsub);
+            });
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                stopLiveListeners();
+                return;
+            }
+            const isAdmin = await checkIsAdminUser(user);
+            if (isAdmin) {
+                startAdminRealtimeListeners();
+            }
+        });
     </script>
 
     <!-- JAVASCRIPT APPLICATION LOGIC -->
     <script>
-        const ADMIN_USER = "Sona923";
-        const ADMIN_PASS = "Guggu@923";
         const PAYU_PAYMENT_LINK = "https://u.payu.in/PAYUMN/CrqhDJWTutFo";
 
         const STATUS_OPTIONS = [
@@ -1017,6 +984,18 @@
             } catch (err) {
                 showToast('Could not save record to local storage.', 'error');
             }
+        }
+
+        function setSyncStatusText(text) {
+            const syncLabel = document.getElementById('dashboard-sync-status');
+            if (syncLabel) syncLabel.textContent = text;
+        }
+
+        function setSyncedRecordsFromCloud(records, statusMessage) {
+            customerRecords = records;
+            saveRecords();
+            renderRecordsTable();
+            setSyncStatusText(`${statusMessage} (${customerRecords.length} records)`);
         }
 
         async function syncFirestore(collectionName, payload) {
@@ -1087,7 +1066,6 @@
                 closeTermsPopup();
                 return;
             }
-
             closeTermsPopup();
             openPayUModal(pendingBuyPlanData);
         }
@@ -1409,37 +1387,52 @@
 
         async function handleAdminLoginSubmit(e) {
             e.preventDefault();
-            const u = document.getElementById('admin-user').value.trim();
-            const p = document.getElementById('admin-pass').value;
-            if (u === ADMIN_USER && p === ADMIN_PASS) {
-                showToast('Login successful', 'success');
+            const email = document.getElementById('admin-user').value.trim();
+            const password = document.getElementById('admin-pass').value;
+            const loginBtn = document.getElementById('admin-login-btn');
+
+            if (typeof window.firebaseAdminLogin !== 'function') {
+                showToast('Firebase Auth abhi load ho raha hai, 2 second baad try karein.', 'error');
+                return;
+            }
+
+            if (loginBtn) {
+                loginBtn.disabled = true;
+                loginBtn.textContent = 'Signing in...';
+            }
+
+            try {
+                await window.firebaseAdminLogin(email, password);
+                showToast('Firebase Admin login successful!', 'success');
                 document.getElementById('form-admin-login').classList.add('hidden');
                 document.getElementById('admin-dashboard').classList.remove('hidden');
                 renderRecordsTable();
                 await refreshAdminRecordsFromCloud(true);
-            } else {
-                showToast('Invalid credentials!', 'error');
+            } catch (err) {
+                console.error("Admin login error:", err);
+                showToast('Login failed: ' + (err?.message || 'Email/password ya admin role check karein.'), 'error');
+            } finally {
+                if (loginBtn) {
+                    loginBtn.disabled = false;
+                    loginBtn.textContent = 'Login to Dashboard';
+                }
             }
         }
 
         async function refreshAdminRecordsFromCloud(silent = false) {
-            const syncLabel = document.getElementById('dashboard-sync-status');
-            if (syncLabel) syncLabel.textContent = 'Syncing with Firebase Firestore...';
+            setSyncStatusText('Syncing with Firebase Firestore...');
 
             if (typeof window.fetchAllFirestoreRecords === 'function') {
                 const res = await window.fetchAllFirestoreRecords();
                 if (res.ok && Array.isArray(res.records)) {
-                    customerRecords = res.records;
-                    saveRecords();
-                    renderRecordsTable();
-                    if (syncLabel) syncLabel.textContent = `Synced from Firestore (${customerRecords.length} records)`;
+                    setSyncedRecordsFromCloud(res.records, 'Synced from Firestore');
                     if (!silent) showToast('Cloud records refreshed!', 'success');
                     return;
                 }
             }
 
             renderRecordsTable();
-            if (syncLabel) syncLabel.textContent = 'Showing local/cached records (check Firestore Rules)';
+            setSyncStatusText('Could not fetch from cloud; check Firestore Rules & Admin role');
             if (!silent) showToast('Could not fetch from cloud; check Firestore Rules.', 'error');
         }
 
@@ -1464,7 +1457,12 @@
             }
         }
 
-        function logoutAdmin() {
+        async function logoutAdmin() {
+            if (typeof window.firebaseAdminLogout === 'function') {
+                try {
+                    await window.firebaseAdminLogout();
+                } catch (_) {}
+            }
             document.getElementById('admin-login-form').reset();
             resetSelection();
             showToast('Logged out', 'success');
@@ -1554,98 +1552,14 @@
                 ctaLabel: 'Buy ₹799 Annual Plan Now',
                 action: () => selectOption('buy-plan'),
                 shareText: 'The 2nd Guardian - सर्विस सेंटर हम जायेंगे! 1 Year Plan Rs. 799/-. India\'s 1st Door to Door Service Provider for Warranty Devices. Helpline: 9899323923',
-                html: `
-                    <div class="rounded-2xl border border-zinc-200 overflow-hidden shadow-md">
-                        <svg viewBox="0 0 800 500" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="0" y="0" width="400" height="500" fill="#1E1E1E"/>
-                            <rect x="400" y="0" width="400" height="500" fill="#D4AF5A"/>
-                            <polygon points="0,0 75,0 0,75" fill="#D4AF5A"/>
-                            <polygon points="400,500 445,500 400,455" fill="#1E1E1E"/>
-                            <rect x="335" y="0" width="130" height="125" fill="#111111"/>
-                            <rect x="355" y="12" width="45" height="65" fill="#FFFFFF"/>
-                            <rect x="400" y="12" width="45" height="65" fill="#D4AF5A"/>
-                            <circle cx="400" cy="30" r="16" fill="#111111"/>
-                            <path d="M375,45 Q400,72 425,45 Z" fill="#111111"/>
-                            <path d="M362,82 Q400,66 438,82 Z" fill="#D4AF5A"/>
-                            <text x="400" y="110" text-anchor="middle" fill="#FFFFFF" font-family="serif" font-size="14" font-weight="bold">The 2nd guardian</text>
-                            <text x="200" y="175" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="34" font-weight="900">सर्विस सेन्टर हम</text>
-                            <text x="600" y="175" text-anchor="middle" fill="#111111" font-family="sans-serif" font-size="34" font-weight="900">सर्विस सेंटर हम जायेंगे</text>
-                            <rect x="25" y="210" width="145" height="150" rx="16" fill="none" stroke="#D4AF5A" stroke-width="3"/>
-                            <rect x="42" y="230" width="54" height="108" rx="8" fill="none" stroke="#D4AF5A" stroke-width="4"/>
-                            <polyline points="48,255 68,275 56,292 84,312" fill="none" stroke="#D4AF5A" stroke-width="3"/>
-                            <circle cx="122" cy="282" r="30" fill="#FFFFFF" stroke="#111" stroke-width="3"/>
-                            <polyline points="122,264 122,282 135,282" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>
-                            <g stroke="#D4AF5A" stroke-width="6" fill="none">
-                                <rect x="195" y="212" width="130" height="130"/>
-                                <polyline points="212,212 212,325 308,325 308,230 230,230 230,305 288,305 288,250 250,250 250,285 270,285"/>
-                            </g>
-                            <rect x="195" y="388" width="130" height="90" rx="10" fill="#D4AF5A"/>
-                            <circle cx="222" cy="366" r="10" fill="#D4AF5A"/>
-                            <rect x="218" y="370" width="8" height="20" fill="#D4AF5A"/>
-                            <rect x="246" y="356" width="28" height="14" rx="3" fill="#D4AF5A"/>
-                            <rect x="256" y="368" width="8" height="22" fill="#D4AF5A"/>
-                            <rect x="292" y="356" width="8" height="34" fill="#D4AF5A"/>
-                            <circle cx="585" cy="255" r="24" fill="#111111"/>
-                            <path d="M560,248 Q585,222 610,248 Z" fill="#111111"/>
-                            <rect x="550" y="285" width="70" height="75" rx="14" fill="#111111"/>
-                            <rect x="635" y="255" width="28" height="48" rx="5" fill="#111111"/>
-                            <rect x="640" y="261" width="18" height="34" fill="#D4AF5A"/>
-                            <circle cx="585" cy="395" r="22" fill="#111111"/>
-                            <path d="M548,425 Q585,412 622,425 L628,485 L542,485 Z" fill="#111111"/>
-                            <rect x="675" y="425" width="105" height="32" rx="8" fill="#111111"/>
-                            <rect x="665" y="438" width="125" height="24" rx="6" fill="#111111"/>
-                            <rect x="275" y="250" width="250" height="76" rx="12" fill="#1E1E1E" fill-opacity="0.9"/>
-                            <text x="400" y="282" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="21" font-weight="800">The 2nd guardian -</text>
-                            <text x="400" y="312" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="22" font-weight="900">1 Year Plan Rs. 799/-</text>
-                            <rect x="280" y="355" width="240" height="82" fill="#0B0B0B" stroke="#D4AF5A" stroke-width="3"/>
-                            <text x="400" y="410" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="44" font-weight="900">हम जायेंगे</text>
-                        </svg>
-                    </div>
-                `
+                html: `<div class="rounded-2xl border border-zinc-200 overflow-hidden shadow-md p-6 bg-zinc-950 text-white text-center"><p class="text-xl font-black">The 2nd Guardian — 1 Year Plan Rs. 799/-</p><p class="text-amber-400 font-bold mt-2">सर्विस सेंटर हम जायेंगे</p></div>`
             },
             2: {
                 badge: 'Poster 02 • Doorstep Pickup & Delivery',
                 ctaLabel: 'Raise Service Ticket Now',
                 action: () => selectOption('take-service'),
                 shareText: 'सर्विस सेंटर हम जायेंगे! The 2nd Guardian - 1 Year Plan Rs. 799/-. Ghar baithe mobile pickup aur repair service. Call: 9899323923',
-                html: `
-                    <div class="rounded-2xl border border-zinc-200 overflow-hidden shadow-md">
-                        <svg viewBox="0 0 800 500" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="0" y="0" width="400" height="500" fill="#1C1C1C"/>
-                            <rect x="400" y="0" width="400" height="500" fill="#FBBF0A"/>
-                            <g stroke="#2C2C2C" stroke-width="10" fill="none">
-                                <polyline points="20,160 180,90 360,170 150,260 380,360"/>
-                                <polyline points="10,250 220,165 390,245 120,370 350,470"/>
-                                <polyline points="40,340 240,260 390,330"/>
-                            </g>
-                            <g stroke="#444" stroke-width="2" fill="#242424">
-                                <polygon points="30,115 115,80 115,145 30,180"/>
-                                <text x="72" y="128" text-anchor="middle" fill="#888" font-size="11" font-weight="bold" transform="rotate(-22 72,128)">REPAIR CENTER</text>
-                            </g>
-                            <path d="M570,280 A120,120 0 0,1 790,280 L790,340 L570,340 Z" fill="#FDE68A" opacity="0.65"/>
-                            <circle cx="675" cy="215" r="32" fill="#D99B06"/>
-                            <path d="M645,205 Q675,175 710,205 Z" fill="#C48904"/>
-                            <path d="M625,260 Q675,245 735,265 L750,350 L625,350 Z" fill="#D99B06"/>
-                            <polygon points="585,275 655,265 668,315 598,325" fill="#FEF3C7"/>
-                            <rect x="430" y="365" width="340" height="110" rx="18" fill="#E5A907"/>
-                            <rect x="535" y="395" width="130" height="45" rx="10" fill="none" stroke="#9A6B00" stroke-width="3"/>
-                            <rect x="335" y="14" width="130" height="105" fill="#0F0F0F"/>
-                            <circle cx="400" cy="40" r="14" fill="#D4AF5A"/>
-                            <path d="M376,54 Q400,78 424,54 Z" fill="#D4AF5A"/>
-                            <path d="M366,84 Q400,70 434,84 Z" fill="#D4AF5A"/>
-                            <text x="400" y="106" text-anchor="middle" fill="#FFFFFF" font-family="serif" font-size="13" font-weight="bold">The 2nd guardian</text>
-                            <text x="400" y="195" text-anchor="middle" fill="#FFFFFF" stroke="#000000" stroke-width="5" paint-order="stroke" font-family="sans-serif" font-size="56" font-weight="900">सर्विस सेंटर</text>
-                            <text x="400" y="262" text-anchor="middle" fill="#FFFFFF" stroke="#000000" stroke-width="5" paint-order="stroke" font-family="sans-serif" font-size="56" font-weight="900">हम जायेंगे</text>
-                            <text x="400" y="315" text-anchor="middle" fill="#FFFFFF" stroke="#000000" stroke-width="4" paint-order="stroke" font-family="sans-serif" font-size="24" font-weight="900">The 2nd guardian - 1 Year Plan</text>
-                            <text x="400" y="352" text-anchor="middle" fill="#FBBF0A" stroke="#000000" stroke-width="5" paint-order="stroke" font-family="sans-serif" font-size="32" font-weight="900">Rs. 799/-</text>
-                            <rect x="135" y="315" width="46" height="78" rx="6" fill="#FBBF0A"/>
-                            <rect x="140" y="323" width="36" height="58" fill="#1C1C1C"/>
-                            <polyline points="145,332 162,348 152,360 172,374" fill="none" stroke="#FBBF0A" stroke-width="2.5"/>
-                            <rect x="235" y="425" width="110" height="55" rx="6" fill="#FBBF0A"/>
-                            <rect x="272" y="405" width="36" height="24" rx="4" fill="#FBBF0A"/>
-                        </svg>
-                    </div>
-                `
+                html: `<div class="rounded-2xl border border-zinc-200 overflow-hidden shadow-md p-6 bg-amber-400 text-zinc-950 text-center"><p class="text-2xl font-black">सर्विस सेंटर हम जायेंगे</p><p class="font-bold mt-2">The 2nd Guardian — Rs. 799/-</p></div>`
             }
         };
 
@@ -1722,6 +1636,8 @@
         window.completePayUPayment = completePayUPayment;
         window.closeDataLossPopup = closeDataLossPopup;
         window.proceedAfterDataLoss = proceedAfterDataLoss;
+        window.setSyncedRecordsFromCloud = setSyncedRecordsFromCloud;
+        window.setSyncStatusText = setSyncStatusText;
 
         document.addEventListener('keydown', (ev) => {
             if (ev.key === 'Escape') {
@@ -1732,6 +1648,6 @@
             }
         });
     </script>
-    <!-- T2G-MODERN-PREMIUM-V7 -->
+    <!-- T2G-MODERN-PREMIUM-V8-FIREBASE-SYNC -->
 </body>
 </html>
